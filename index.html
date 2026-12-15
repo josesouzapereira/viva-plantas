@@ -1,0 +1,1475 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VIVA — Plantas & Cotidiano</title>
+<meta name="claude:search" content="Site conceitual da VIVA, marca de plantas, vasos e objetos naturais. Experiência editorial com plantas generativas que crescem e balançam, scroll suave, seções que travam na tela, catálogo com filtro por luz, ferramenta de luz do ambiente e sacola. Visual em verde oliva, areia e grafite, no estilo de e-commerce botânico premium.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300;1,9..144,400&family=Inter+Tight:wght@100..900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calma, sensorial, editorial — uma revista botânica que respira.
+   IDEA: a página é uma estufa viva — tudo cresce, balança e reage ao toque.
+   PICTURE: plantas generativas desenhadas ao vivo, crescendo com o scroll.
+   COLOUR and TYPE: areia, oliva, grafite, off-white · Inter Tight + Fraunces itálico.
+   LAYOUT: capas de página inteira, seções travadas, trilho horizontal, herbário em grade. */
+:root{color-scheme:light;--ol:#65734B;--old:#3E4730;--oll:#B8C09A;--ar:#E9E2D2;--off:#F7F5EF;--gr:#252821;--mu:#4A4E42;--ease:cubic-bezier(.2,.7,.1,1)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{margin:0;background:var(--off);color:var(--gr);font:16px/1.55 "Inter Tight",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}button{font:inherit;color:inherit}
+em,.serif{font-family:Fraunces,Georgia,serif;font-style:italic;font-weight:300;font-variation-settings:"opsz" 144}
+.wrap{max-width:1440px;margin:0 auto;padding:0 clamp(18px,4vw,56px)}
+.lbl{font-size:13px;color:var(--mu)}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}.w>span{display:inline-block}
+:focus-visible{outline:2px solid var(--ol);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ============ GRAIN + CURSOR ============ -->
+<style>
+.grain{position:fixed;inset:-50%;z-index:90;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 1s steps(4) infinite}
+@keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-1%,-1%)}}
+.cur,.cur-r{position:fixed;left:0;top:0;z-index:100;pointer-events:none;border-radius:50%;display:none}
+.cur{width:8px;height:8px;margin:-4px 0 0 -4px;background:var(--gr)}
+.cur-r{width:44px;height:44px;margin:-22px 0 0 -22px;border:1px solid rgba(37,40,33,.45);display:none;align-items:center;justify-content:center;font-size:11px;font-weight:500;color:var(--off);transition:width .4s var(--ease),height .4s var(--ease),margin .4s var(--ease),background .4s,border-color .4s}
+.cur-r.big{width:92px;height:92px;margin:-46px 0 0 -46px;background:var(--gr);border-color:var(--gr)}
+.cur-r.link{width:64px;height:64px;margin:-32px 0 0 -32px;border-color:var(--ol)}
+@media (hover:hover) and (pointer:fine){.cur{display:block}.cur-r{display:flex}}
+</style>
+<div class="grain" aria-hidden="true"></div>
+<div class="cur" aria-hidden="true"></div><div class="cur-r" aria-hidden="true"><span class="cur-t"></span></div>
+
+<!-- ============ LOADER ============ -->
+<style>
+.loader{position:fixed;inset:0;z-index:80;background:var(--old);color:var(--off);display:flex;flex-direction:column;justify-content:space-between;padding:clamp(18px,4vw,56px)}
+.loader .row{display:flex;justify-content:space-between;align-items:flex-end;gap:20px}
+.ld-n{font-family:Fraunces,serif;font-weight:300;font-size:clamp(90px,18vw,260px);line-height:.8;font-variant-numeric:tabular-nums}
+.ld-cv{position:absolute;left:50%;top:50%;width:min(46vw,300px);height:min(56vh,380px);transform:translate(-50%,-55%)}
+.ld-n{display:flex;line-height:1}.od{display:inline-block;height:1em;overflow:hidden}.odc{display:flex;flex-direction:column;transition:transform .45s cubic-bezier(.6,0,.2,1)}.odc span{height:1em;display:block}
+.ld-bar{position:absolute;left:0;bottom:0;height:3px;background:var(--oll);width:0}
+</style>
+<div class="loader" aria-hidden="true">
+  <div class="row"><span style="font-weight:600;letter-spacing:.14em">VIVA</span><span class="lbl" style="color:var(--oll)">Plantas &amp; cotidiano</span></div>
+  <canvas class="ld-cv"></canvas>
+  <div class="row"><span class="lbl" style="color:var(--oll);max-width:220px">Preparando um pouco mais de verde para a sua rotina</span><span class="ld-n"><span class="od"><span class="odc"></span></span><span class="od"><span class="odc"></span></span><span class="od"><span class="odc"></span></span></span></div>
+  <div class="ld-bar"></div>
+</div>
+
+<!-- ============ NAV ============ -->
+<style>
+.nav{position:fixed;inset:0 0 auto;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px clamp(18px,4vw,56px);color:#F7F5EF;mix-blend-mode:difference}
+.nav a,.nav button{text-decoration:none;background:none;border:0;cursor:pointer;min-height:44px;display:inline-flex;align-items:center}
+.nav .logo{font-weight:600;font-size:20px;letter-spacing:.16em}
+.nav .links{display:flex;gap:34px;font-size:14px}
+.nav .links a{position:relative}.nav .links a::after{content:"";position:absolute;left:0;right:0;bottom:10px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .5s var(--ease)}
+.nav .links a:hover::after{transform:scaleX(1);transform-origin:left}
+.nav .r{display:flex;gap:22px;font-size:14px;align-items:center}
+.bag-n{display:inline-grid;place-items:center;min-width:22px;height:22px;margin-left:6px;border:1px solid currentColor;border-radius:99px;font-size:12px;padding:0 6px}
+.menu-b{display:none!important}
+.bars{display:inline-flex;gap:2px;align-items:flex-end;height:12px;margin-right:8px}.bars i{width:2px;height:3px;background:currentColor;transition:height .3s}
+.snd.on .bars i{animation:eq 1s ease-in-out infinite}.snd.on .bars i:nth-child(2){animation-delay:-.3s}.snd.on .bars i:nth-child(3){animation-delay:-.6s}.snd.on .bars i:nth-child(4){animation-delay:-.15s}
+@keyframes eq{0%,100%{height:3px}50%{height:12px}}
+@media(max-width:520px){.snd-t{display:none}.nav .r{gap:14px}}
+@media(max-width:900px){.nav .links{display:none}.menu-b{display:inline-flex!important}}
+.mmenu{position:fixed;inset:0;z-index:55;background:var(--gr);color:var(--off);display:flex;flex-direction:column;justify-content:center;gap:6px;padding:0 clamp(18px,4vw,56px);clip-path:inset(0 0 100% 0);visibility:hidden}
+.mmenu a{font-size:clamp(44px,12vw,80px);line-height:1.05;text-decoration:none;letter-spacing:-.03em}
+</style>
+<nav class="nav" aria-label="Principal">
+  <a href="#hero" class="logo" data-cursor="link">VIVA</a>
+  <div class="links">
+    <a href="#linhas" data-cursor="link">Coleções</a><a href="#loja" data-cursor="link">Loja</a><a href="#ambientes" data-cursor="link">Ambientes</a><a href="#luz" data-cursor="link">Sua luz</a><a href="#guia" data-cursor="link">Cuidados</a>
+  </div>
+  <div class="r">
+    <button class="snd" data-cursor="link" aria-pressed="false" aria-label="Som ambiente"><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="snd-t">Som</span></button>
+    <button class="bag-b" data-cursor="link" aria-label="Abrir sacola">Sacola<span class="bag-n">0</span></button>
+    <button class="menu-b" aria-expanded="false" aria-controls="mmenu">Menu</button>
+  </div>
+</nav>
+<div class="mmenu" id="mmenu">
+  <a href="#linhas">Coleções</a><a href="#loja">Loja</a><a href="#ambientes"><em>Ambientes</em></a><a href="#luz">Sua luz</a><a href="#guia">Cuidados</a><a href="#consultoria">Consultoria</a>
+</div>
+
+<!-- ============ HERO ============ -->
+<style>
+#hero{position:relative;height:100svh;min-height:620px;background:var(--ar);overflow:hidden}
+#heroCv{position:absolute;inset:0;width:100%;height:100%;z-index:2}
+.sun{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;mix-blend-mode:multiply;z-index:2}
+.mega{position:absolute;left:0;right:0;bottom:-.12em;margin:0;z-index:1;display:flex;justify-content:center;font-weight:600;font-size:min(34vw,62svh);line-height:.8;letter-spacing:-.05em;color:var(--gr);user-select:none}
+.mega span{display:inline-block}
+.h-claim{position:absolute;z-index:3;left:clamp(18px,4vw,56px);top:clamp(96px,16vh,170px);margin:0;max-width:11ch;font-family:Fraunces,serif;font-weight:300;font-size:clamp(40px,5.6vw,92px);line-height:.98;letter-spacing:-.02em}
+.h-claim em{font-style:italic}
+.h-side{position:absolute;z-index:3;right:clamp(18px,4vw,56px);top:clamp(110px,18vh,190px);max-width:250px;font-size:15px;line-height:1.5;display:flex;flex-direction:column;gap:18px}
+.h-roll{position:absolute;z-index:3;right:clamp(18px,4vw,56px);bottom:clamp(110px,24vw,30vh);width:118px;height:118px;display:grid;place-items:center;text-decoration:none}
+.h-roll svg{position:absolute;inset:0;animation:spin 16s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.h-roll i{width:46px;height:46px;border-radius:50%;background:var(--gr);display:grid;place-items:center;color:var(--off);transition:transform .5s var(--ease)}
+.h-roll:hover i{transform:scale(1.2)}
+@media(max-width:700px){.h-side{display:none}.h-claim{top:96px;font-size:clamp(42px,12vw,64px)}.h-roll{width:96px;height:96px;bottom:calc(min(34vw,62svh)*.75 + 24px)}}
+</style>
+<section id="hero" aria-label="Início">
+  <h1 class="mega" aria-label="VIVA"><span>V</span><span>I</span><span>V</span><span>A</span></h1>
+  <canvas id="heroCv" aria-hidden="true"></canvas>
+  <canvas class="sun" id="sunHero" aria-hidden="true"></canvas>
+  <p class="h-claim split-l">Cultive seu <em>próprio</em> espaço.</p>
+  <div class="h-side">
+    <p style="margin:0" class="split-l">Plantas, vasos e objetos naturais escolhidos para transformar pequenos espaços em lugares mais vivos.</p>
+    <span class="lbl">Mova o cursor: ela sente o vento.</span>
+  </div>
+  <a href="#manifesto" class="h-roll" data-cursor="link" aria-label="Rolar para explorar">
+    <svg viewBox="0 0 120 120" aria-hidden="true"><defs><path id="circ" d="M60 60 m-48 0 a48 48 0 1 1 96 0 a48 48 0 1 1 -96 0"></path></defs><text font-size="10" fill="#252821" font-family="Inter Tight, sans-serif" font-weight="500"><textPath href="#circ" textLength="298" lengthAdjust="spacing">ROLE PARA EXPLORAR · ROLE PARA EXPLORAR ·</textPath></text></svg>
+    <i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 4v16M5 13l7 7 7-7"></path></svg></i>
+  </a>
+</section>
+
+<!-- ============ MANIFESTO ============ -->
+<style>
+#manifesto{padding:clamp(110px,18vw,220px) 0 clamp(90px,12vw,160px)}
+.mani{margin:0;font-size:clamp(30px,4.6vw,74px);line-height:1.08;letter-spacing:-.035em;font-weight:500;max-width:21ch;text-wrap:balance}
+.mani .mw{opacity:.12}
+.pill{display:inline-block;width:1.7em;height:.86em;border-radius:99px;background:var(--ar);vertical-align:-.04em;overflow:hidden;position:relative}
+.pill canvas{position:absolute;inset:0;width:100%;height:100%}
+.mani-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,64px);margin-top:clamp(64px,9vw,130px);border-top:1px solid #D8D0BD;padding-top:28px}
+.mani-cols h3{margin:0 0 10px;font-size:15px;font-weight:600}.mani-cols p{margin:0;color:var(--mu);font-size:16px;line-height:1.6}
+@media(max-width:760px){.mani-cols{grid-template-columns:1fr}}
+</style>
+<section id="manifesto">
+  <div class="wrap">
+    <p class="mani" id="mani">Mais do que uma floricultura: <span class="pill"><canvas data-sp="pilea" data-seed="4" data-sh="1.7"></canvas></span> uma curadoria de plantas e objetos para <em>aproximar a natureza</em> <span class="pill"><canvas data-sp="peperomia" data-seed="9" data-sh="2.6"></canvas></span> do cotidiano — sem tornar o cuidado complicado. <span class="pill"><canvas data-sp="zamio" data-seed="2" data-sh="1.5"></canvas></span></p>
+    <div class="mani-cols">
+      <div class="rv"><h3>Essência</h3><p>Tornar mais simples e prazeroso criar ambientes pessoais, acolhedores e cheios de vida.</p></div>
+      <div class="rv"><h3>Para quem</h3><p>Quem mora em apartamentos e casas e quer trazer elementos naturais para o dia a dia.</p></div>
+      <div class="rv"><h3>Promessa</h3><p>Ajudar cada pessoa a encontrar plantas e objetos que façam sentido para o seu espaço e a sua rotina.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CRESCE (pinned growth) ============ -->
+<style>
+#cresce{position:relative;height:100svh;min-height:600px;background:var(--off);overflow:hidden;border-top:1px solid #E2DBC9}
+.cr-in{height:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center;gap:40px}
+.cr-txt{display:flex;flex-direction:column;gap:28px;padding:90px 0 40px}
+.cr-t{margin:0;font-size:clamp(36px,4.4vw,68px);line-height:1;letter-spacing:-.035em;font-weight:500}
+.cr-steps{position:relative;min-height:170px}
+.cr-step{position:absolute;inset:0;display:flex;flex-direction:column;gap:12px;opacity:0;transform:translateY(20px);transition:opacity .6s var(--ease),transform .8s var(--ease)}
+.cr-step.on{opacity:1;transform:none}
+.cr-step b{font-family:Fraunces,serif;font-style:italic;font-weight:300;font-size:clamp(32px,3.4vw,52px);line-height:1}
+.cr-step p{margin:0;max-width:38ch;color:var(--mu);font-size:17px}
+.cr-prog{display:flex;align-items:center;gap:16px;font-variant-numeric:tabular-nums;font-size:14px}
+.cr-prog .tr{flex:1;max-width:220px;height:1px;background:#D8D0BD;position:relative}.cr-prog .tr i{position:absolute;inset:0;background:var(--gr);transform-origin:left;transform:scaleX(0)}
+.cr-art{position:relative;height:100%}
+#growCv{position:absolute;inset:0;width:100%;height:100%}
+.cr-ring{position:absolute;right:4%;top:18%;width:120px;height:120px}
+@media(max-width:860px){.cr-in{grid-template-columns:1fr;grid-template-rows:auto 1fr;gap:0}.cr-txt{padding:84px 0 0;gap:18px}.cr-steps{min-height:130px}.cr-step p{font-size:15px}.cr-ring{display:none}}
+</style>
+<section id="cresce" aria-label="Do viveiro à sua casa">
+  <div class="wrap cr-in">
+    <div class="cr-txt">
+      <span class="lbl">Como funciona</span>
+      <h2 class="cr-t">Do viveiro<br>à sua <em>sala</em>.</h2>
+      <div class="cr-steps" aria-live="polite">
+        <div class="cr-step on"><b>Curadoria</b><p>Selecionamos espécies para diferentes condições de luz e tamanhos de espaço — você escolhe com segurança.</p></div>
+        <div class="cr-step"><b>Composição</b><p>Planta, vaso e objeto pensados juntos, para combinar com o ambiente e com a sua rotina.</p></div>
+        <div class="cr-step"><b>Entrega</b><p>Tudo chega protegido em papel natural, com orientações básicas de cuidado.</p></div>
+        <div class="cr-step"><b>Rotina</b><p>Um cartão de cuidados para acompanhar cada folha nova. Pequenos cuidados, novas possibilidades.</p></div>
+      </div>
+      <div class="cr-prog"><span class="cr-n">1</span><span class="tr"><i></i></span><span>4</span></div>
+    </div>
+    <div class="cr-art"><canvas id="growCv" aria-hidden="true"></canvas></div>
+  </div>
+</section>
+
+<!-- ============ LINHAS (horizontal) ============ -->
+<style>
+#linhas{position:relative;background:var(--off);overflow:hidden}
+.h-wrap{height:100svh;min-height:620px;display:flex;align-items:center}
+.htrack{display:flex;gap:clamp(16px,2vw,28px);padding:0 clamp(18px,4vw,56px);will-change:transform}
+.hp{flex:none;width:min(64vw,880px);height:min(74svh,640px);border-radius:6px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(22px,3vw,40px)}
+.hp.intro{width:min(42vw,560px);background:none;padding-left:0;justify-content:center;gap:24px}
+.hp h3{margin:0;font-family:Fraunces,serif;font-weight:300;font-style:italic;font-size:clamp(40px,5vw,84px);line-height:.95;letter-spacing:-.02em;max-width:9ch;position:relative;z-index:2}
+.hp p{margin:0;max-width:30ch;font-size:16px;position:relative;z-index:2}
+.hp .k{display:flex;justify-content:space-between;font-size:13px;position:relative;z-index:2}
+.hp canvas{position:absolute;right:0;bottom:0;width:62%;height:92%;z-index:1}
+@media(max-width:899px){
+ .h-wrap{height:auto;min-height:0;padding:100px 0 80px;display:block}
+ .htrack{overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:8px;transform:none!important}
+ .htrack::-webkit-scrollbar{display:none}
+ .hp{width:82vw;height:min(116vw,560px);scroll-snap-align:center}
+ .hp.intro{width:86vw;height:auto;scroll-snap-align:start}
+ .hp canvas{width:80%;height:70%}
+}
+</style>
+<section id="linhas" aria-label="Linhas">
+  <div class="h-wrap">
+    <div class="htrack">
+      <div class="hp intro">
+        <span class="lbl">Linhas principais</span>
+        <h2 style="margin:0;font-size:clamp(40px,4.6vw,72px);line-height:1;letter-spacing:-.035em;font-weight:500">Tudo o que faz um canto <em>ganhar vida</em>.</h2>
+        <p class="lbl" style="font-size:15px;max-width:34ch">Arraste ou role para conhecer as cinco linhas da VIVA.</p>
+      </div>
+      <article class="hp" style="background:var(--ol);color:var(--off)"><div class="k"><span>Linha i</span><span>Interiores</span></div><canvas data-sp="monstera" data-seed="21" data-alive="1" data-tone="rgba(232,236,210,.42)"></canvas><div><h3>Plantas para interiores</h3><p>Espécies selecionadas para cada condição de luz e cada tamanho de espaço.</p></div></article>
+      <article class="hp" style="background:var(--ar)"><div class="k"><span>Linha ii</span><span>Objetos</span></div><canvas data-sp="espada" data-seed="5" data-alive="1" data-pot="1"></canvas><div><h3>Vasos e objetos</h3><p>Peças em materiais naturais que completam a planta e o ambiente.</p></div></article>
+      <article class="hp" style="background:var(--gr);color:var(--off)"><div class="k"><span>Linha iii</span><span>Primeiros passos</span></div><canvas data-sp="pilea" data-seed="8" data-alive="1" data-pot="1" data-tone="rgba(225,230,200,.18)"></canvas><div><h3>Kits para iniciantes</h3><p>Combinações simples para quem está começando — planta, vaso e cartão de cuidados.</p></div></article>
+      <article class="hp" style="background:var(--oll)"><div class="k"><span>Linha iv</span><span>Serviço</span></div><canvas data-sp="lyrata" data-seed="3" data-alive="1" data-pot="1"></canvas><div><h3>Consultoria de composição</h3><p>Orientação para escolher e distribuir plantas pelo seu ambiente.</p></div></article>
+      <article class="hp" style="background:#DCD3BF"><div class="k"><span>Linha v</span><span>Serviço</span></div><canvas data-sp="jiboia" data-seed="6" data-alive="1" data-pot="1"></canvas><div><h3>Entrega</h3><p>Plantas e acessórios até a sua porta, com orientações básicas de cuidado.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LOJA ============ -->
+<style>
+#loja{padding:clamp(90px,12vw,170px) 0;background:var(--off)}
+.lj-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:28px;margin-bottom:clamp(36px,5vw,64px)}
+.lj-h h2{margin:0;font-size:clamp(40px,5.2vw,84px);line-height:.98;letter-spacing:-.04em;font-weight:500;max-width:12ch}
+.flt{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.flt button{min-height:44px;padding:0 18px;border-radius:99px;border:1px solid #CFC6B1;background:transparent;cursor:pointer;font-size:14px;transition:background .4s var(--ease),color .4s,border-color .4s}
+.flt button[aria-pressed=true]{background:var(--gr);color:var(--off);border-color:var(--gr)}
+.flt button:hover{border-color:var(--gr)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(28px,3vw,48px) clamp(14px,1.6vw,24px)}
+@media(max-width:1100px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:780px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.card{display:flex;flex-direction:column;gap:14px}
+.plate{position:relative;aspect-ratio:4/5;border-radius:4px;overflow:hidden;background:var(--ar);cursor:pointer}
+.plate canvas{position:absolute;inset:0;width:100%;height:100%;transition:transform 1.2s var(--ease)}
+.card:hover .plate canvas{transform:scale(1.04)}
+.plate .tag{position:absolute;left:12px;top:12px;z-index:2;background:var(--off);border-radius:99px;padding:5px 11px;font-size:12px}
+.plate .no{position:absolute;right:12px;top:14px;z-index:2;font-family:Fraunces,serif;font-style:italic;font-size:14px;color:var(--mu)}
+.plate .ov{position:absolute;inset:auto 0 0;z-index:3;background:var(--gr);color:var(--off);padding:16px;display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;font-size:13px;transform:translateY(101%);transition:transform .7s var(--ease)}
+.plate .ov span{display:block;font-size:11px;color:var(--oll)}
+@media(hover:hover){.card:hover .plate .ov{transform:none}}
+.c-n{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.c-n b{font-weight:500;font-size:clamp(16px,1.3vw,19px);letter-spacing:-.01em}
+.c-n em{font-size:15px;color:var(--mu)}
+.c-m{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mu)}
+.c-m span{display:inline-flex;gap:6px;align-items:center}
+.add{min-height:44px;border-radius:99px;border:1px solid var(--gr);background:transparent;cursor:pointer;font-size:14px;font-weight:500;position:relative;overflow:hidden;isolation:isolate;transition:color .5s var(--ease)}
+.add::before{content:"";position:absolute;inset:0;background:var(--gr);transform:translateY(101%);transition:transform .5s var(--ease);z-index:-1;border-radius:inherit}
+.add:hover{color:var(--off)}.add:hover::before{transform:none}
+.add.ok{color:var(--off)}.add.ok::before{transform:none;background:var(--ol)}
+.card.hide{display:none}
+@media(max-width:520px){.c-n{flex-direction:column;gap:0}.c-m{font-size:12px}.plate .tag{font-size:11px;padding:4px 9px}}
+</style>
+<section id="loja" aria-label="Loja">
+  <div class="wrap">
+    <div class="lj-h">
+      <div style="display:flex;flex-direction:column;gap:18px"><span class="lbl">O herbário VIVA</span><h2 class="split-l">Encontre a planta <em>certa</em> para o seu espaço.</h2></div>
+      <div class="flt" role="group" aria-label="Filtrar por luz">
+        <button aria-pressed="true" data-f="all">Todas</button><button aria-pressed="false" data-f="pouca">Pouca luz</button><button aria-pressed="false" data-f="indireta">Luz indireta</button><button aria-pressed="false" data-f="sol">Sol pleno</button>
+      </div>
+    </div>
+    <div class="grid" id="grid"></div>
+    <p class="lbl" style="margin:48px 0 0;max-width:62ch">Rega e luz são orientações para começar: ajuste conforme a estação, o vaso e as condições reais do seu ambiente. Preços sob consulta neste projeto conceitual.</p>
+  </div>
+</section>
+
+<!-- ============ AMBIENTES ============ -->
+<style>
+#ambientes{background:var(--off);padding:clamp(90px,12vw,170px) 0}
+.am-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:28px;margin-bottom:clamp(32px,4vw,56px)}
+.am-h h2{margin:16px 0 0;font-size:clamp(40px,5.2vw,84px);line-height:.98;letter-spacing:-.04em;font-weight:500;max-width:12ch}
+.am-tabs{display:flex;gap:6px;padding:5px;border:1px solid #D8D0BD;border-radius:99px}
+.am-tabs button{min-height:44px;padding:0 20px;border-radius:99px;border:0;background:none;cursor:pointer;font-size:14px;transition:background .5s var(--ease),color .5s}
+.am-tabs button[aria-selected=true]{background:var(--gr);color:var(--off)}
+.am-scroll{overflow-x:auto;scrollbar-width:none;border-radius:6px}.am-scroll::-webkit-scrollbar{display:none}
+.am-sc{position:relative;width:100%;min-width:760px;aspect-ratio:16/10;border-radius:6px;overflow:hidden;background:var(--ar)}
+.am-s{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .9s var(--ease),visibility .9s}
+.am-s.on{opacity:1;visibility:visible}
+.am-s svg{position:absolute;inset:0;width:100%;height:100%}
+.am-s canvas[data-sp]{position:absolute}
+.hs{position:absolute;z-index:5;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+.hs::before{content:"";position:absolute;inset:6px;border-radius:50%;background:rgba(247,245,239,.5);animation:pulse 2.4s var(--ease) infinite}
+.hs i{position:relative;width:22px;height:22px;border-radius:50%;background:var(--off);box-shadow:0 6px 16px -6px rgba(0,0,0,.4);display:grid;place-items:center;font-style:normal;font-size:15px;line-height:1;transition:transform .4s var(--ease),background .4s,color .4s}
+.hs[aria-expanded=true] i{transform:rotate(45deg);background:var(--gr);color:var(--off)}
+@keyframes pulse{0%{transform:scale(.6);opacity:1}100%{transform:scale(1.5);opacity:0}}
+.pop{position:absolute;z-index:6;width:250px;background:var(--off);border-radius:6px;padding:18px;box-shadow:0 30px 60px -24px rgba(20,25,10,.5);display:flex;flex-direction:column;gap:10px;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .4s var(--ease),transform .5s var(--ease),visibility .4s}
+.pop.on{opacity:1;visibility:visible;transform:none}
+.pop b{font-family:Fraunces,serif;font-style:italic;font-weight:300;font-size:26px;line-height:1}
+.pop p{margin:0;font-size:13px;color:var(--mu)}
+.pop .bt{display:flex;gap:8px}
+.pop .bt button{flex:1;min-height:44px;border-radius:99px;border:1px solid var(--gr);background:none;cursor:pointer;font-size:13px}
+.pop .bt button:first-child{background:var(--gr);color:var(--off)}
+.am-hint{margin:18px 0 0}
+@media(max-width:860px){.pop{position:fixed;left:16px!important;right:16px;top:auto!important;bottom:16px;width:auto;z-index:50}}
+@media(max-width:860px){.am-hint::after{content:" Arraste a cena para o lado."}}
+</style>
+<section id="ambientes" aria-label="Ambientes e projetos">
+  <div class="wrap">
+    <div class="am-h">
+      <div><span class="lbl">Ambientes e projetos</span><h2 class="split-l">Veja como elas <em>vivem</em> em casa.</h2></div>
+      <div class="am-tabs" role="tablist" aria-label="Ambientes"><button role="tab" aria-selected="true" data-s="sala">Sala de estar</button><button role="tab" aria-selected="false" data-s="office">Home office</button></div>
+    </div>
+    <div class="am-scroll"><div class="am-sc" id="amSc"></div></div>
+    <p class="lbl am-hint">Toque nos pontos para conhecer cada planta.</p>
+  </div>
+</section>
+
+<!-- ============ LUZ (tool) ============ -->
+<style>
+#luz{background:var(--ar);padding:clamp(90px,12vw,170px) 0;overflow:hidden}
+.lz{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:center}
+.scene{position:relative;aspect-ratio:1/1;max-height:76svh;border-radius:6px;overflow:hidden;background:#E2D9C6}
+.scene svg{position:absolute;inset:0;width:100%;height:100%}
+#luzCv{position:absolute;left:44%;bottom:8%;width:48%;height:72%}
+.lz h2{margin:0;font-size:clamp(40px,4.8vw,78px);line-height:.98;letter-spacing:-.04em;font-weight:500}
+.rng{width:100%;margin:36px 0 10px;-webkit-appearance:none;appearance:none;height:44px;background:transparent;cursor:pointer}
+.rng::-webkit-slider-runnable-track{height:2px;background:linear-gradient(90deg,#252821,#C9A64A)}
+.rng::-moz-range-track{height:2px;background:linear-gradient(90deg,#252821,#C9A64A)}
+.rng::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-14px;border-radius:50%;background:var(--off);border:1px solid var(--gr);box-shadow:0 6px 18px -6px rgba(0,0,0,.4)}
+.rng::-moz-range-thumb{width:30px;height:30px;border-radius:50%;background:var(--off);border:1px solid var(--gr)}
+.rng-l{display:flex;justify-content:space-between;font-size:13px;color:var(--mu)}
+.lz-res{margin-top:40px;border-top:1px solid #CFC6B1}
+.lz-res .hd{display:flex;justify-content:space-between;align-items:baseline;padding:18px 0 8px}
+.lz-res .hd b{font-family:Fraunces,serif;font-style:italic;font-weight:300;font-size:clamp(28px,2.6vw,40px)}
+.lz-list{list-style:none;margin:0;padding:0}
+.lz-list li{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid #D8CFBB;font-size:17px}
+.lz-list li span{color:var(--mu);font-size:14px;text-align:right}
+.lz-go{margin-top:26px;min-height:48px;padding:0 24px;border-radius:99px;background:var(--gr);color:var(--off);border:0;cursor:pointer;font-size:15px}
+@media(max-width:860px){.lz{grid-template-columns:1fr}.scene{aspect-ratio:4/3.4}}
+</style>
+<section id="luz" aria-label="Sua luz">
+  <div class="wrap lz">
+    <div class="scene" aria-hidden="true">
+      <svg viewBox="0 0 600 600" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="beam" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF6D8" stop-opacity=".95"></stop><stop offset="1" stop-color="#FFF6D8" stop-opacity="0"></stop></linearGradient>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" id="sk1" stop-color="#9FB0B8"></stop><stop offset="1" id="sk2" stop-color="#D9D6C8"></stop></linearGradient>
+        </defs>
+        <rect width="600" height="600" fill="#E2D9C6"></rect>
+        <rect id="dim" width="600" height="600" fill="#252821" opacity=".3"></rect>
+        <rect x="60" y="70" width="170" height="250" fill="url(#sky)"></rect>
+        <circle id="sun" cx="150" cy="260" r="22" fill="#F4D98A"></circle>
+        <rect x="60" y="70" width="170" height="250" fill="none" stroke="#F7F5EF" stroke-width="10"></rect>
+        <path d="M145 70v250M60 195h170" stroke="#F7F5EF" stroke-width="6"></path>
+        <path id="beamP" d="M230 70 L600 300 L600 600 L330 600 L230 320 Z" fill="url(#beam)" opacity=".5" style="mix-blend-mode:soft-light"></path>
+        <rect x="0" y="470" width="600" height="130" fill="#D4C9B1"></rect>
+        <path id="floorL" d="M300 600 L420 470 L600 470 L600 600 Z" fill="#FFF6D8" opacity=".25"></path>
+        <rect x="40" y="320" width="210" height="16" fill="#C9BFA8"></rect>
+      </svg>
+      <canvas id="luzCv"></canvas>
+    </div>
+    <div>
+      <span class="lbl">Ferramenta</span>
+      <h2 style="margin-top:16px">Quanta luz entra <em>aí</em>?</h2>
+      <p style="margin:20px 0 0;color:var(--mu);max-width:40ch;font-size:17px">Arraste para mostrar como é a luz do seu cômodo. A gente diz quais plantas vão se sentir em casa.</p>
+      <label for="rng" class="lbl" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Luz do cômodo</label>
+      <input id="rng" class="rng" type="range" min="0" max="100" value="45">
+      <div class="rng-l"><span>Canto sem janela</span><span>Perto da janela</span><span>Sol direto</span></div>
+      <div class="lz-res">
+        <div class="hd"><b id="lzT">Luz indireta</b><span class="lbl" id="lzS">Claridade sem sol batendo</span></div>
+        <ul class="lz-list" id="lzL"></ul>
+      </div>
+      <button class="lz-go" id="lzGo" data-cursor="link">Ver essas plantas na loja</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CUIDADOS (3D card) ============ -->
+<style>
+#cuidados{background:var(--ol);color:var(--off);padding:clamp(90px,12vw,170px) 0;overflow:hidden}
+.cd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,6vw,100px);align-items:center}
+.cd h2{margin:0;font-size:clamp(42px,5.4vw,90px);line-height:.95;letter-spacing:-.04em;font-weight:500}
+.cd-ic{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:48px;border-top:1px solid rgba(247,245,239,.25);padding-top:24px}
+.cd-ic b{display:block;font-weight:500;margin:10px 0 4px}.cd-ic p{margin:0;font-size:14px;color:#DDE1CC;line-height:1.5}
+.stage{perspective:1400px;display:flex;justify-content:center}
+.tilt,.tilt2{transform-style:preserve-3d;width:min(100%,400px)}
+.card3{position:relative;width:min(100%,400px);aspect-ratio:3/4.2;transform-style:preserve-3d;cursor:pointer;transition:transform 1.1s var(--ease);border:0;padding:0;background:none;color:var(--gr);text-align:left}
+.card3.flip{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:8px;background:var(--off);box-shadow:0 50px 80px -40px rgba(20,25,10,.6);padding:26px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+.face.back{transform:rotateY(180deg);background:var(--ar)}
+.face canvas{position:absolute;left:0;right:0;top:8%;width:100%;height:70%}
+.face .t{position:relative;display:flex;justify-content:space-between;font-size:12px}
+.face .nm{position:relative;font-family:Fraunces,serif;font-style:italic;font-weight:300;font-size:clamp(34px,3.4vw,46px);line-height:1}
+.ct{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--gr)}
+.ct div{padding:12px 0;border-bottom:1px solid #CFC6B1;font-size:15px}.ct div:nth-child(even){padding-left:14px;border-left:1px solid #CFC6B1}
+.ct span{display:block;font-size:11px;color:var(--mu)}
+@media(max-width:860px){.cd{grid-template-columns:1fr}.cd-ic{grid-template-columns:1fr;gap:14px}.card3{width:min(86vw,380px)}}
+</style>
+<section id="cuidados" aria-label="Cuidados">
+  <div class="wrap cd">
+    <div>
+      <span class="lbl" style="color:var(--oll)">Guia de cuidados</span>
+      <h2 class="split-l" style="margin-top:18px">Pequenos cuidados. <em>Novas possibilidades.</em></h2>
+      <p style="margin:24px 0 0;max-width:42ch;font-size:17px;color:#E6E8DA">Toda planta vai para casa com um cartão de cuidados: o que importa, sem jargão, para virar ritual e não obrigação.</p>
+      <div class="cd-ic">
+        <div><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"></path></svg><b>Luz</b><p>Onde ela se sente melhor na casa.</p></div>
+        <div><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"></path></svg><b>Rega</b><p>Um ritmo para começar e ajustar.</p></div>
+        <div><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M5 19c0-8 6-14 14-14 0 8-6 14-14 14z"></path><path d="M5 19l8-8"></path></svg><b>Sinais</b><p>O que observar e o que fazer.</p></div>
+      </div>
+    </div>
+    <div class="stage">
+      <div class="tilt"><div class="tilt2"><button class="card3" id="card3" data-cursor="big" data-label="Virar" aria-label="Virar cartão de cuidados">
+        <span class="face front">
+          <canvas data-sp="monstera" data-seed="33" data-alive="1" data-pot="1"></canvas>
+          <span class="t"><b style="letter-spacing:.16em">VIVA</b><span>Cartão nº 02</span></span>
+          <span style="position:relative;display:flex;flex-direction:column;gap:6px"><span class="nm">Costela-de-adão</span><span style="font-size:13px;color:var(--mu)">Monstera deliciosa · toque para virar</span></span>
+        </span>
+        <span class="face back">
+          <span class="t"><b style="letter-spacing:.16em">VIVA</b><span>Como cuidar</span></span>
+          <span style="position:relative;display:flex;flex-direction:column;gap:18px">
+            <span class="nm" style="font-size:30px">Costela-de-adão</span>
+            <span class="ct"><span style="display:block;padding:12px 0;border-bottom:1px solid #CFC6B1"><span>Luz</span>Indireta, clara</span><span style="display:block;padding:12px 0 12px 14px;border-bottom:1px solid #CFC6B1;border-left:1px solid #CFC6B1"><span>Rega</span>1× por semana</span><span style="display:block;padding:12px 0"><span>Cuidado</span>Médio</span><span style="display:block;padding:12px 0 12px 14px;border-left:1px solid #CFC6B1"><span>Ambiente</span>Sala, home office</span></span>
+            <span style="font-size:14px;line-height:1.55;color:var(--mu)">Folhas amareladas podem ser excesso de água. Espere os primeiros centímetros do solo secarem antes de regar de novo.</span>
+          </span>
+          <span style="font-size:11px;letter-spacing:.2em;color:var(--mu)">CULTIVE SEU PRÓPRIO ESPAÇO</span>
+        </span>
+      </button></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GUIA ============ -->
+<style>
+#guia{background:var(--off);padding:clamp(90px,12vw,170px) 0}
+.gu{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(40px,6vw,100px)}
+.gu h2{margin:16px 0 0;font-size:clamp(40px,4.8vw,78px);line-height:.98;letter-spacing:-.04em;font-weight:500;position:sticky;top:110px}
+.acc{border-top:1px solid var(--gr)}
+.acc details{border-bottom:1px solid #D8D0BD}
+.acc summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:52px 1fr 44px;align-items:center;min-height:84px;font-size:clamp(19px,1.7vw,26px);letter-spacing:-.015em}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary i{font-family:Fraunces,serif;font-weight:300;font-size:18px;color:var(--ol)}
+.acc summary .pl{width:44px;height:44px;border-radius:50%;border:1px solid #CFC6B1;display:grid;place-items:center;transition:transform .5s var(--ease),background .4s,color .4s}
+.acc details[open] summary .pl{transform:rotate(45deg);background:var(--gr);color:var(--off);border-color:var(--gr)}
+.acc .bd{padding:0 0 28px 52px;max-width:60ch;color:var(--mu);font-size:16px;line-height:1.65;overflow:hidden}
+.acc .bd p{margin:0 0 10px}
+@media(max-width:860px){.gu{grid-template-columns:1fr}.gu h2{position:static}.acc .bd{padding-left:0}.acc summary{grid-template-columns:40px 1fr 44px}}
+</style>
+<section id="guia" aria-label="Guia de cuidados">
+  <div class="wrap gu">
+    <div><span class="lbl">Guia rápido</span><h2 class="split-l">O básico que <em>faz diferença</em>.</h2></div>
+    <div class="acc">
+      <details open><summary><i>i.</i>Como saber a hora de regar<span class="pl" aria-hidden="true">+</span></summary><div class="bd"><p>Coloque o dedo uns 2 a 3 cm na terra. Se estiver seca, regue até a água sair pelo furo do vaso. Se ainda estiver úmida, espere mais um ou dois dias.</p><p>As frequências da VIVA são um ponto de partida: no calor a terra seca mais rápido, no frio, mais devagar.</p></div></details>
+      <details><summary><i>ii.</i>Entendendo a luz do seu cômodo<span class="pl" aria-hidden="true">+</span></summary><div class="bd"><p><b>Pouca luz</b> é um canto longe da janela, onde dá para ler de dia, mas sem claridade forte. <b>Luz indireta</b> é perto da janela, com muita claridade e sem o sol batendo nas folhas. <b>Sol pleno</b> são algumas horas de sol direto, como numa varanda.</p></div></details>
+      <details><summary><i>iii.</i>Folhas amarelas ou pontas secas<span class="pl" aria-hidden="true">+</span></summary><div class="bd"><p>Folhas amarelas e moles costumam indicar excesso de água: deixe a terra secar mais entre as regas. Pontas secas e marrons costumam vir de ar seco ou de rega irregular.</p><p>Uma folha velha amarelando de vez em quando é normal — é a planta se renovando.</p></div></details>
+      <details><summary><i>iv.</i>Vaso sempre com furo<span class="pl" aria-hidden="true">+</span></summary><div class="bd"><p>O furo deixa sair o excesso de água e evita que as raízes apodreçam. Se quiser usar um cachepô sem furo, mantenha a planta no vaso plástico por dentro e esvazie a água acumulada depois de regar.</p></div></details>
+      <details><summary><i>v.</i>Quando trocar de vaso<span class="pl" aria-hidden="true">+</span></summary><div class="bd"><p>Sinais: raízes saindo pelo furo ou a água escorrendo direto, sem molhar a terra. Escolha um vaso só um pouco maior que o atual e prefira fazer a troca na primavera.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONSULTORIA ============ -->
+<style>
+#consultoria{background:var(--gr);color:var(--off);padding:clamp(70px,9vw,130px) 0 clamp(90px,12vw,160px);overflow:hidden}
+.mq{white-space:nowrap;font-size:clamp(64px,12vw,200px);line-height:1;letter-spacing:-.04em;font-weight:500;will-change:transform}
+.mq span{display:inline-block;padding-right:.4em}
+.mq em{color:var(--oll)}
+.cs{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(40px,6vw,100px);align-items:end;margin-top:clamp(60px,8vw,120px)}
+.cs-l{list-style:none;margin:0;padding:0;border-top:1px solid #4A4E42}
+.cs-l li{display:grid;grid-template-columns:56px 1fr;gap:10px;padding:22px 0;border-bottom:1px solid #4A4E42;font-size:18px}
+.cs-l li i{font-family:Fraunces,serif;font-weight:300;font-size:22px;color:var(--oll)}
+.mag{width:clamp(150px,14vw,190px);aspect-ratio:1;border-radius:50%;background:var(--oll);color:var(--gr);display:grid;place-items:center;text-decoration:none;font-weight:500;font-size:16px;margin-top:40px}
+.mag span{pointer-events:none}
+@media(max-width:860px){.cs{grid-template-columns:1fr}}
+</style>
+<section id="consultoria" aria-label="Consultoria">
+  <div class="mq" aria-hidden="true"><div class="mq-in" style="display:inline-block"><span>Cultive seu <em>próprio</em> espaço ✳</span><span>Cultive seu <em>próprio</em> espaço ✳</span></div></div>
+  <div class="wrap cs">
+    <div>
+      <span class="lbl" style="color:var(--oll)">Consultoria de composição</span>
+      <h2 class="split-l" style="margin:18px 0 0;font-size:clamp(40px,4.8vw,78px);line-height:.98;letter-spacing:-.04em;font-weight:500">Seu canto, pensado <em>com você</em>.</h2>
+      <p style="margin:24px 0 0;max-width:44ch;color:#CFCBBE;font-size:17px">Conte como é a luz, o tamanho e a sua rotina. A gente sugere as plantas, os vasos e onde cada um fica melhor.</p>
+      <a href="#contato" class="mag" data-cursor="hide"><span>Agendar conversa</span></a>
+    </div>
+    <ol class="cs-l">
+      <li><i>i.</i>Você envia fotos e medidas do espaço.</li>
+      <li><i>ii.</i>Recebe uma composição sob medida, com plantas e objetos.</li>
+      <li><i>iii.</i>Tudo chega em casa com orientações de cuidado.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<style>
+footer{position:relative;background:var(--old);color:var(--off);overflow:hidden;padding-top:clamp(80px,10vw,140px)}
+.ft{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,.5fr));gap:40px}
+.ft h4{margin:0 0 14px;font-size:13px;font-weight:400;color:var(--oll)}
+.ft a{display:block;text-decoration:none;padding:5px 0}.ft a:hover{color:var(--oll)}
+.nl{display:flex;border-bottom:1px solid var(--off);margin-top:26px;max-width:460px}
+.nl input{flex:1;border:0;background:none;color:var(--off);font:inherit;font-size:16px;padding:14px 0;outline:none}
+.nl input::placeholder{color:#B5BAA4}
+.nl button{border:0;background:none;color:var(--off);cursor:pointer;min-height:44px;padding-left:16px;font-weight:500}
+.f-mega{position:relative;margin-top:clamp(40px,5vw,80px);height:min(30vw,420px)}
+.f-mega b span{display:inline-block}
+.f-mega b{position:absolute;left:0;right:0;bottom:-.14em;text-align:center;font-weight:600;font-size:34vw;line-height:.8;letter-spacing:-.05em;color:var(--ol);z-index:1}
+.f-mega canvas{position:absolute;bottom:0;height:150%;width:28%;z-index:2}
+.f-bot{position:relative;z-index:3;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:12px;color:#B5BAA4;padding:16px 0 20px;background:var(--old)}
+@media(max-width:860px){.ft{grid-template-columns:1fr 1fr}.ft>div:first-child{grid-column:1/-1}.f-mega canvas{width:44%}}
+</style>
+<footer id="contato">
+  <div class="wrap ft">
+    <div>
+      <p style="margin:0;font-size:clamp(28px,2.8vw,42px);line-height:1.1;letter-spacing:-.025em;font-weight:500;max-width:16ch">Um pouco mais de verde na sua <em>caixa de entrada</em>.</p>
+      <form class="nl" id="nl"><label for="em" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Seu e-mail</label><input id="em" type="email" placeholder="seu@email.com" required><button type="submit">Assinar →</button></form>
+      <p class="nl-ok" style="margin:12px 0 0;font-size:14px;color:var(--oll);min-height:22px" aria-live="polite"></p>
+    </div>
+    <div><h4>Loja</h4><a href="#loja">Plantas</a><a href="#linhas">Vasos e objetos</a><a href="#linhas">Kits</a></div>
+    <div><h4>VIVA</h4><a href="#cuidados">Guia de cuidados</a><a href="#consultoria">Consultoria</a><a href="#cresce">Entrega</a></div>
+    <div><h4>Siga</h4><a href="https://instagram.com">Instagram</a><a href="https://pinterest.com">Pinterest</a></div>
+  </div>
+  <div class="f-mega" aria-hidden="true">
+    <b><span>V</span><span>I</span><span>V</span><span>A</span></b>
+    <canvas data-sp="zamio" data-seed="12" data-alive="1" data-tone="rgba(225,230,200,.3)" style="left:2%"></canvas>
+    <canvas data-sp="espada" data-seed="14" data-alive="1" data-tone="rgba(225,230,200,.3)" style="right:3%"></canvas>
+  </div>
+  <div class="wrap f-bot"><span>Plantas &amp; cotidiano · Cultive seu próprio espaço</span><span>Projeto conceitual de marca · conteúdo ilustrativo</span></div>
+</footer>
+
+<!-- ============ PRODUCT PAGE ============ -->
+<style>
+.pp{position:fixed;inset:0;z-index:65;background:var(--off);overflow-y:auto;overscroll-behavior:contain;visibility:hidden}
+.pp-bar{position:fixed;top:0;left:0;right:0;z-index:3;display:flex;justify-content:space-between;align-items:center;padding:14px clamp(18px,4vw,56px);pointer-events:none}
+.pp-bar>*{pointer-events:auto}
+.pp-x,.pp-bag{min-height:44px;padding:0 18px;border-radius:99px;border:0;background:var(--off);cursor:pointer;font-size:14px;box-shadow:0 8px 24px -12px rgba(0,0,0,.35)}
+.pp-in{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);min-height:100%}
+.pp-art{position:sticky;top:0;height:100svh;background:var(--ar);overflow:hidden}
+.pp-art #ppCv{position:absolute;inset:6% 4% 0;width:92%;height:94%}
+.pp-no{position:absolute;left:clamp(18px,3vw,40px);bottom:28px;font-family:Fraunces,serif;font-style:italic;font-weight:300;font-size:clamp(80px,10vw,150px);line-height:.8;color:rgba(37,40,33,.1);pointer-events:none}
+.pp-vw{position:absolute;right:clamp(18px,3vw,40px);bottom:28px;z-index:3;display:flex;gap:4px;padding:4px;background:var(--off);border-radius:99px}
+.pp-vw button{min-height:40px;padding:0 16px;border-radius:99px;border:0;background:none;cursor:pointer;font-size:13px;transition:background .4s,color .4s}
+.pp-vw button[aria-pressed=true]{background:var(--gr);color:var(--off)}
+.pp-c{padding:120px clamp(18px,4vw,64px) 80px;display:flex;flex-direction:column;gap:34px}
+.pp-c h2{margin:8px 0 14px;font-family:Fraunces,serif;font-style:italic;font-weight:300;font-size:clamp(48px,5.6vw,96px);line-height:.92;letter-spacing:-.02em}
+.pp-c>div>p{margin:0;font-size:18px;line-height:1.6;max-width:44ch}
+.pp-c h3{margin:0 0 14px;font-size:13px;font-weight:500;color:var(--mu)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips span{padding:8px 14px;border-radius:99px;background:var(--ar);font-size:13px}
+.pp-add{min-height:56px;font-size:16px;max-width:420px}
+.pp-fi{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--gr)}
+.pp-fi div{padding:16px 0;border-bottom:1px solid #D8D0BD;font-size:16px}.pp-fi div:nth-child(even){padding-left:18px;border-left:1px solid #D8D0BD}
+.pp-fi span{display:block;font-size:12px;color:var(--mu);margin-bottom:4px}
+.pp-si{list-style:none;margin:0;padding:0}.pp-si li{display:grid;grid-template-columns:28px 1fr;padding:12px 0;border-bottom:1px solid #E2DBC9;font-size:16px}
+.pp-si li::before{content:"✳";color:var(--ol)}
+.pp-ob{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.ob{display:flex;flex-direction:column;gap:8px;font-size:14px}
+.ob .th{aspect-ratio:1;background:var(--ar);border-radius:4px;display:grid;place-items:center}
+.ob .th svg{width:56%;height:auto}
+.ob button{min-height:40px;border-radius:99px;border:1px solid #CFC6B1;background:none;cursor:pointer;font-size:13px}
+.ob button:hover{border-color:var(--gr)}
+.pp-next{display:flex;justify-content:space-between;align-items:center;gap:16px;border:0;border-top:1px solid var(--gr);background:none;cursor:pointer;padding:26px 0 0;text-align:left}
+.pp-next span{font-size:13px;color:var(--mu)}.pp-next b{font-family:Fraunces,serif;font-style:italic;font-weight:300;font-size:clamp(30px,3vw,44px);display:block}
+.pp-next i{width:56px;height:56px;border-radius:50%;background:var(--gr);color:var(--off);display:grid;place-items:center;font-style:normal;flex:none;transition:transform .5s var(--ease)}
+.pp-next:hover i{transform:translateX(8px)}
+.pp-ghost{position:fixed;z-index:66;background:var(--ar);pointer-events:none}
+.card .pv{position:absolute;inset:0;z-index:4;border:0;background:none;cursor:pointer}
+.c-n b{cursor:pointer}
+@media(max-width:860px){.pp-in{grid-template-columns:1fr}.pp-art{position:relative;height:64svh}.pp-c{padding-top:40px}.pp-ob{grid-template-columns:repeat(3,minmax(120px,1fr));overflow-x:auto}}
+</style>
+<div class="pp" role="dialog" aria-modal="true" aria-labelledby="ppN" data-lenis-prevent>
+  <div class="pp-bar"><button class="pp-x" data-cursor="link">← Herbário</button><button class="pp-bag" data-cursor="link">Sacola (<span class="pp-bn">0</span>)</button></div>
+  <div class="pp-in">
+    <div class="pp-art">
+      <span class="pp-no" aria-hidden="true"></span>
+      <canvas id="ppCv" aria-hidden="true"></canvas>
+      <canvas class="sun" id="sunPP" aria-hidden="true"></canvas>
+      <div class="pp-vw" role="group" aria-label="Visualização"><button aria-pressed="true" data-v="planta">Planta inteira</button><button aria-pressed="false" data-v="folha">Folha</button></div>
+    </div>
+    <div class="pp-c">
+      <div><span class="lbl" id="ppLat"></span><h2 id="ppN"></h2><p id="ppD"></p></div>
+      <div class="chips" id="ppCh"></div>
+      <button class="add pp-add" id="ppAdd">Adicionar à sacola</button>
+      <div><h3>Ficha de cuidados</h3><div class="pp-fi" id="ppFi"></div></div>
+      <div><h3>Sinais para observar</h3><ul class="pp-si" id="ppSi"></ul></div>
+      <div><h3>Combina com</h3><div class="pp-ob" id="ppOb"></div></div>
+      <button class="pp-next" id="ppNx" data-cursor="link"></button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ BAG DRAWER ============ -->
+<style>
+.scrim{position:fixed;inset:0;z-index:70;background:rgba(37,40,33,.4);opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s}
+.drawer{position:fixed;top:0;right:0;bottom:0;z-index:71;width:min(440px,100vw);background:var(--off);transform:translateX(101%);transition:transform .8s var(--ease);display:flex;flex-direction:column;padding:24px}
+.bag-open .scrim{opacity:1;visibility:visible}.bag-open .drawer{transform:none}
+.dr-h{display:flex;justify-content:space-between;align-items:center;padding-bottom:18px;border-bottom:1px solid #D8D0BD}
+.dr-h b{font-family:Fraunces,serif;font-style:italic;font-weight:300;font-size:34px}
+.dr-x{min-width:44px;min-height:44px;border:1px solid #CFC6B1;border-radius:50%;background:none;cursor:pointer}
+.dr-l{list-style:none;margin:0;padding:0;flex:1;overflow:auto}
+.dr-l li{display:grid;grid-template-columns:64px 1fr auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid #E2DBC9}
+.dr-l canvas,.dth{width:64px;height:76px;background:var(--ar);border-radius:3px}.dth{display:grid;place-items:center}.dth svg{width:70%}
+.dr-l button{border:0;background:none;cursor:pointer;color:var(--mu);font-size:13px;min-height:44px;text-decoration:underline}
+.dr-e{color:var(--mu);padding:40px 0}
+.dr-f{border-top:1px solid #D8D0BD;padding-top:16px;display:flex;flex-direction:column;gap:10px}
+.dr-f button{min-height:52px;border-radius:99px;border:0;background:var(--gr);color:var(--off);font-size:15px;cursor:pointer}
+.fly{position:fixed;z-index:95;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--ol);pointer-events:none}
+</style>
+<div class="scrim"></div>
+<aside class="drawer" aria-label="Sacola" aria-hidden="true">
+  <div class="dr-h"><b>Sacola</b><button class="dr-x" aria-label="Fechar sacola">✕</button></div>
+  <ul class="dr-l" id="drL"></ul>
+  <div class="dr-f"><span class="lbl" id="drC">0 itens</span><button id="drGo">Finalizar pedido</button><span class="lbl" id="drMsg" aria-live="polite"></span></div>
+</aside>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/Flip.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+{
+/* ---------------- plant engine ---------------- */
+const RNG = (s) => () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+const cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const eo = (t) => 1 - Math.pow(1 - t, 3);
+const eb = (t) => { if (t <= 0) return 0; if (t >= 1) return 1; const c = 1.5; const u = t - 1; return 1 + (c + 1) * u * u * u + c * u * u; };
+const GREENS = ['#65734B', '#56633F', '#74825A', '#4A5636', '#808C62', '#5C6B42'];
+const pick = (R) => GREENS[Math.floor(R() * GREENS.length)];
+const PI = Math.PI;
+
+function leafPath(c, type, L, W) {
+  c.beginPath();
+  if (type === 'lance') { c.moveTo(0, 0); c.bezierCurveTo(L * .3, -W, L * .7, -W * .8, L, 0); c.bezierCurveTo(L * .7, W * .8, L * .3, W, 0, 0); }
+  else if (type === 'oval') { c.moveTo(0, 0); c.bezierCurveTo(L * .1, -W * 1.15, L * .85, -W * 1.15, L, 0); c.bezierCurveTo(L * .85, W * 1.15, L * .1, W * 1.15, 0, 0); }
+  else if (type === 'heart') { c.moveTo(0, 0); c.bezierCurveTo(-L * .22, -W * 1.25, L * .55, -W * 1.2, L, 0); c.bezierCurveTo(L * .55, W * 1.2, -L * .22, W * 1.25, 0, 0); }
+  else if (type === 'sword') { c.moveTo(0, -W * .5); c.bezierCurveTo(L * .45, -W * .62, L * .82, -W * .42, L, 0); c.bezierCurveTo(L * .82, W * .42, L * .45, W * .62, 0, W * .5); c.closePath(); }
+  else if (type === 'violin') { c.moveTo(0, 0); c.bezierCurveTo(L * .2, -W * .45, L * .38, -W * .62, L * .52, -W * .6); c.bezierCurveTo(L * .82, -W * 1.15, L * 1.06, -W * .55, L, 0); c.bezierCurveTo(L * 1.06, W * .55, L * .82, W * 1.15, L * .52, W * .6); c.bezierCurveTo(L * .38, W * .62, L * .2, W * .45, 0, 0); }
+  else if (type === 'round') { c.ellipse(L * .5, 0, L * .5, W, 0, 0, PI * 2); }
+  else if (type === 'disk') { c.ellipse(0, 0, L * .5, L * .5 * W, 0, 0, PI * 2); }
+}
+
+function leaf(c, x, y, a, L, W, type, o) {
+  if (L < .6) return;
+  c.save(); c.translate(x, y); c.rotate(a);
+  leafPath(c, type, L, W);
+  c.fillStyle = o.fill; c.fill();
+  c.save(); c.clip();
+  c.fillStyle = 'rgba(18,22,10,.2)'; c.fillRect(-L, 0, L * 2.2, W * 3);          // shadow plane
+  c.fillStyle = 'rgba(255,250,230,.07)'; c.fillRect(-L, -W * 3, L * 2.2, W * 2.4); // light edge
+  if (o.bands) { c.fillStyle = 'rgba(184,192,154,.35)'; for (let i = 1; i < 9; i++) c.fillRect(L * i / 9, -W, L * .035, W * 2); }
+  c.restore();
+  c.lineWidth = Math.max(.5, L * .006); c.strokeStyle = 'rgba(30,34,24,.35)'; c.stroke();
+  c.strokeStyle = 'rgba(233,226,210,.32)'; c.lineWidth = Math.max(.5, L * .012);
+  if (type === 'disk') {
+    c.beginPath(); for (let i = 0; i < 9; i++) { const t = i / 9 * PI * 2; c.moveTo(0, 0); c.lineTo(Math.cos(t) * L * .44, Math.sin(t) * L * .44 * W); } c.stroke();
+  } else {
+    c.beginPath(); c.moveTo(0, 0); c.lineTo(L * .94, 0); c.stroke();
+    if (type !== 'sword') {
+      c.lineWidth = Math.max(.4, L * .006); c.beginPath();
+      const n = type === 'round' ? 3 : 6;
+      for (let i = 1; i <= n; i++) { const px = L * i / (n + 1); for (const s of [-1, 1]) { c.moveTo(px, 0); c.quadraticCurveTo(px + L * .08, s * W * .4, px + L * .14, s * W * .72); } }
+      c.stroke();
+    }
+  }
+  if (o.mon) {
+    c.globalCompositeOperation = 'destination-out'; c.lineCap = 'round';
+    for (const s of [-1, 1]) for (let i = 0; i < 4; i++) {
+      const px = L * (.16 + .18 * i), wd = L * (.018 + i * .004);
+      c.beginPath(); c.moveTo(px, s * W * .3);
+      c.quadraticCurveTo(px + L * .05, s * W * .8, px + L * .1 - wd, s * W * 1.5);
+      c.lineTo(px + L * .1 + wd * 2.2, s * W * 1.5);
+      c.quadraticCurveTo(px + L * .07, s * W * .75, px + wd * .4, s * W * .3);
+      c.closePath(); c.fill();
+    }
+    c.globalCompositeOperation = 'source-over';
+  }
+  c.restore();
+}
+
+function stem(c, P) {
+  const span = P.t1 - P.t0, g = cl((P.G - P.t0) / span);
+  if (g <= 0) return null;
+  const n = P.n, seg = P.len / n;
+  let x = P.x, y = P.y, a = P.a;
+  const pts = [[x, y, a]];
+  const m = Math.max(1, Math.ceil(g * n));
+  for (let i = 0; i < m; i++) {
+    const f = (i + 1) / n;
+    a += P.curve / n + P.sway * f * 2 / n;
+    let s = seg; if (i === m - 1) s *= (g * n - (m - 1));
+    x += Math.cos(a) * s; y += Math.sin(a) * s; pts.push([x, y, a]);
+  }
+  c.lineCap = 'round'; c.strokeStyle = P.col;
+  for (let i = 1; i < pts.length; i++) {
+    c.beginPath(); c.moveTo(pts[i - 1][0], pts[i - 1][1]); c.lineTo(pts[i][0], pts[i][1]);
+    c.lineWidth = P.w0 + (P.w1 - P.w0) * (i / n); c.stroke();
+  }
+  return { pts, g, n };
+}
+const at = (s, f) => { const i = Math.round(f * s.n); return i < s.pts.length ? s.pts[i] : null; };
+
+function pot(c, x, y, w, h, col) {
+  c.fillStyle = 'rgba(37,40,33,.14)'; c.beginPath(); c.ellipse(x, y + h + 2, w * .8, h * .07, 0, 0, PI * 2); c.fill();
+  c.fillStyle = col || '#F3EFE6';
+  c.beginPath(); c.moveTo(x - w / 2, y); c.lineTo(x + w / 2, y); c.lineTo(x + w * .4, y + h); c.lineTo(x - w * .4, y + h); c.closePath(); c.fill();
+  c.fillStyle = 'rgba(37,40,33,.07)'; c.beginPath(); c.moveTo(x + w * .05, y); c.lineTo(x + w / 2, y); c.lineTo(x + w * .4, y + h); c.lineTo(x + w * .04, y + h); c.closePath(); c.fill();
+  c.fillStyle = 'rgba(255,255,255,.35)'; c.fillRect(x - w * .38, y + h * .1, w * .035, h * .75);
+  c.fillStyle = col ? 'rgba(0,0,0,.05)' : '#EAE4D8'; c.fillRect(x - w * .53, y - h * .1, w * 1.06, h * .13);
+}
+
+const SP = {
+  monstera(c, p) {
+    const R = RNG(p.seed), G = p.G, S = p.S, bx = p.bx, by = p.by;
+    if (p.pot) pot(c, bx, by, S * .3, S * .2);
+    const n = p.count || 6, items = [], tall = p.h / p.w > 1.4;
+    for (let i = 0; i < n; i++) {
+      const f = (i + .5) / n, side = f < .5 ? -1 : 1;
+      items.push({ a0: -PI / 2 + (f - .5) * (tall ? 1.15 : 2.1) + (R() - .5) * .25, len: S * (.4 + R() * .28) * (1 - Math.abs(f - .5) * .45) * (tall ? 1.4 : 1), t0: R() * .3, d: .42 + R() * .12,
+        curve: side * (.3 + R() * .5) * (tall ? .3 : 1), ls: S * (.21 + R() * .07), col: pick(R), dx: (R() - .5) * S * .04, side, ph: R() * 6 });
+    }
+    items.sort((a, b) => b.len - a.len);
+    for (const it of items) {
+      const sw = p.wind(1, bx + it.dx, it.ph);
+      const s = stem(c, { x: bx + it.dx, y: by, a: it.a0, len: it.len, n: 18, w0: S * .013, w1: S * .006, curve: it.curve, sway: sw, col: '#5E6A45', G, t0: it.t0, t1: it.t0 + it.d });
+      if (!s) continue;
+      const tip = s.pts[s.pts.length - 1], lg = eb(cl((G - it.t0 - it.d * .65) / .38));
+      leaf(c, tip[0], tip[1], tip[2] + it.side * .85 + sw * 1.5, it.ls * lg, it.ls * .42 * lg, 'heart', { fill: it.col, mon: true });
+    }
+  },
+  olive(c, p) {
+    const G = p.G, S = p.S;
+    const br = (x, y, a, len, w, d, t0, t1, id) => {
+      const R = RNG(p.seed * 977 + id * 131);
+      const sw = p.wind(d, x, id);
+      const kids = [], lv = [];
+      if (d < 3) { const k = d === 0 ? 4 : 3; for (let i = 0; i < k; i++) kids.push({ f: .4 + .55 * (i + R() * .6) / k, da: (i % 2 ? 1 : -1) * (.4 + R() * .55), lf: .5 + R() * .25 }); }
+      if (d >= 1) for (let i = 0; i < 11; i++) lv.push({ f: .15 + .85 * i / 11, s: i % 2 ? 1 : -1, l: .8 + R() * .5, a: .45 + R() * .55, col: pick(R) });
+      const curve = (R() - .5) * .7;
+      const s = stem(c, { x, y, a, len, n: 10, w0: w, w1: w * .5, curve, sway: sw, col: '#6E604C', G, t0, t1 });
+      if (!s) return;
+      kids.forEach((k, i) => { const pt = at(s, k.f); if (!pt) return; const ct = t0 + (t1 - t0) * k.f; br(pt[0], pt[1], pt[2] + k.da, len * k.lf, w * .58, d + 1, ct, ct + (t1 - t0) * .85, id * 5 + i + 1); });
+      lv.forEach((l) => { const pt = at(s, l.f); if (!pt) return; const lt = t0 + (t1 - t0) * l.f; const g = eo(cl((G - lt) / .2)); leaf(c, pt[0], pt[1], pt[2] + l.s * l.a + sw * 2, S * .05 * l.l * g, S * .0085 * l.l * g, 'lance', { fill: l.col }); });
+      if (d === 3) { const tip = s.pts[s.pts.length - 1]; const g = eo(cl((G - t1 + .05) / .2)); leaf(c, tip[0], tip[1], tip[2], S * .05 * g, S * .009 * g, 'lance', { fill: GREENS[0] }); }
+    };
+    if (p.pot) pot(c, p.bx, p.by, S * .3, S * .2);
+    br(p.bx, p.by, -PI / 2, S * .42, S * .03, 0, 0, .45, 0);
+  },
+  zamio(c, p) {
+    const R = RNG(p.seed), G = p.G, S = p.S, n = 6, st = [];
+    for (let i = 0; i < n; i++) st.push({ a: -PI / 2 + ((i + .5) / n - .5) * 1.1 + (R() - .5) * .2, len: S * (.45 + R() * .3), c: (R() - .5) * .5, t0: R() * .25, ph: R() * 6, cols: [pick(R), pick(R)] });
+    if (p.pot) pot(c, p.bx, p.by, S * .3, S * .2);
+    for (const q of st) {
+      const sw = p.wind(1, p.bx, q.ph);
+      const s = stem(c, { x: p.bx, y: p.by, a: q.a, len: q.len, n: 14, w0: S * .014, w1: S * .006, curve: q.c, sway: sw, col: '#4F5A3A', G, t0: q.t0, t1: q.t0 + .5 });
+      if (!s) continue;
+      for (let i = 4; i <= 14; i++) {
+        const pt = s.pts[i]; if (!pt) break;
+        const f = i / 14, g = eb(cl((G - q.t0 - .5 * f) / .22)), sz = (1.15 - f * .5) * g;
+        for (const sd of [-1, 1]) leaf(c, pt[0], pt[1], pt[2] + sd * .75 + sw, S * .085 * sz, S * .026 * sz, 'oval', { fill: q.cols[(i + (sd > 0 ? 1 : 0)) % 2] });
+      }
+    }
+  },
+  espada(c, p) {
+    const R = RNG(p.seed), G = p.G, S = p.S, n = 7, L = [];
+    for (let i = 0; i < n; i++) L.push({ a: -PI / 2 + ((i + .5) / n - .5) * .75 + (R() - .5) * .12, l: S * (.5 + R() * .38) * (1 - Math.abs((i + .5) / n - .5) * .6), dx: ((i + .5) / n - .5) * S * .12, t0: R() * .35, col: pick(R), ph: R() * 6 });
+    L.sort((a, b) => b.l - a.l);
+    for (const q of L) { const g = eo(cl((G - q.t0) / .6)); const sw = p.wind(1, p.bx, q.ph); leaf(c, p.bx + q.dx, p.by + S * .02, q.a + sw * .8, q.l * g, S * .07 * Math.min(1, g * 1.5), 'sword', { fill: q.col, bands: true }); }
+    if (p.pot) pot(c, p.bx, p.by, S * .3, S * .2);
+  },
+  lyrata(c, p) {
+    const R = RNG(p.seed), G = p.G, S = p.S, lv = [];
+    for (let i = 0; i < 9; i++) lv.push({ f: .3 + i * .085, s: i % 2 ? 1 : -1, l: .85 + R() * .3, col: pick(R), da: R() * .3 });
+    if (p.pot) pot(c, p.bx, p.by, S * .28, S * .19);
+    const sw = p.wind(1, p.bx, 1);
+    const s = stem(c, { x: p.bx, y: p.by, a: -PI / 2, len: S * .72, n: 16, w0: S * .025, w1: S * .01, curve: .12, sway: sw * .6, col: '#6E604C', G, t0: 0, t1: .6 });
+    if (!s) return;
+    for (const l of lv) { const pt = at(s, l.f); if (!pt) continue; const g = eb(cl((G - .6 * l.f) / .35)); leaf(c, pt[0], pt[1], pt[2] + l.s * (1.05 + l.da) + sw * 2, S * .2 * l.l * g, S * .09 * l.l * g, 'violin', { fill: l.col }); }
+    const tip = s.pts[s.pts.length - 1]; const g = eb(cl((G - .55) / .35)); leaf(c, tip[0], tip[1], tip[2] - .1, S * .17 * g, S * .07 * g, 'violin', { fill: GREENS[2] });
+  },
+  jiboia(c, p) {
+    const R = RNG(p.seed), G = p.G, S = p.S, by = p.by - S * .5, vines = [];
+    for (let i = 0; i < 5; i++) { const sd = i % 2 ? 1 : -1; vines.push({ a: -PI / 2 + sd * (1.15 + R() * .4), len: S * (.45 + R() * .3), c: sd * (2 + R() * .8), t0: R() * .3, ph: R() * 6, cols: [pick(R), pick(R), pick(R)] }); }
+    const crown = []; for (let i = 0; i < 7; i++) crown.push({ a: -PI / 2 + (i / 6 - .5) * 2, len: S * (.08 + R() * .08), col: pick(R) });
+    for (const v of vines) {
+      const sw = p.wind(1, p.bx, v.ph);
+      const s = stem(c, { x: p.bx, y: by - S * .03, a: v.a, len: v.len, n: 20, w0: S * .006, w1: S * .004, curve: v.c, sway: sw, col: '#65734B', G, t0: v.t0, t1: v.t0 + .6 });
+      if (!s) continue;
+      for (let i = 2; i < s.pts.length; i += 2) { const pt = s.pts[i]; const g = eb(cl((G - v.t0 - .6 * i / 20) / .2)); leaf(c, pt[0], pt[1], pt[2] + (i % 4 ? .9 : -.9) + PI * .1, S * .075 * g, S * .03 * g, 'heart', { fill: v.cols[i % 3] }); }
+    }
+    pot(c, p.bx, by, S * .3, S * .2);
+    for (const k of crown) { const sw = p.wind(1, p.bx, k.len); const g = eb(cl((G - .1) / .4)); const s = stem(c, { x: p.bx, y: by - S * .02, a: k.a, len: k.len * g, n: 4, w0: S * .005, w1: S * .004, curve: 0, sway: sw, col: '#65734B', G: 1, t0: 0, t1: 1 }); const tip = s.pts[s.pts.length - 1]; leaf(c, tip[0], tip[1], tip[2], S * .085 * g, S * .035 * g, 'heart', { fill: k.col }); }
+  },
+  peperomia(c, p) {
+    const R = RNG(p.seed), G = p.G, S = p.S, st = [];
+    for (let i = 0; i < 15; i++) st.push({ a: -PI / 2 + (R() - .5) * 2.3, len: S * (.1 + R() * .18), t0: R() * .4, col: pick(R), ph: R() * 6 });
+    st.sort((a, b) => b.len - a.len);
+    for (const q of st) { const sw = p.wind(1, p.bx, q.ph); const s = stem(c, { x: p.bx, y: p.by, a: q.a, len: q.len, n: 6, w0: S * .012, w1: S * .009, curve: Math.sign(q.a + PI / 2) * .4, sway: sw, col: '#74825A', G, t0: q.t0, t1: q.t0 + .4 }); if (!s) continue; const tip = s.pts[s.pts.length - 1]; const g = eb(cl((G - q.t0 - .3) / .3)); leaf(c, tip[0], tip[1], tip[2] + sw, S * .15 * g, S * .055 * g, 'round', { fill: q.col }); }
+    if (p.pot) pot(c, p.bx, p.by, S * .3, S * .2);
+  },
+  pilea(c, p) {
+    const R = RNG(p.seed), G = p.G, S = p.S, st = [];
+    for (let i = 0; i < 13; i++) st.push({ a: -PI / 2 + (R() - .5) * 2.6, len: S * (.18 + R() * .22), t0: .15 + R() * .4, col: pick(R), ph: R() * 6, r: .1 + R() * .05, h: .3 + R() * .2 });
+    if (p.pot) pot(c, p.bx, p.by, S * .3, S * .2);
+    const core = stem(c, { x: p.bx, y: p.by, a: -PI / 2, len: S * .18, n: 6, w0: S * .02, w1: S * .014, curve: 0, sway: p.wind(0, p.bx, 1), col: '#6E7A52', G, t0: 0, t1: .3 });
+    if (!core) return;
+    st.sort((a, b) => a.h - b.h);
+    for (const q of st) { const pt = at(core, q.h * 2) || core.pts[core.pts.length - 1]; const sw = p.wind(1, p.bx, q.ph); const s = stem(c, { x: pt[0], y: pt[1], a: q.a, len: q.len, n: 8, w0: S * .005, w1: S * .004, curve: Math.sign(q.a + PI / 2) * .5, sway: sw, col: '#74825A', G, t0: q.t0, t1: q.t0 + .35 }); if (!s) continue; const tip = s.pts[s.pts.length - 1]; const g = eb(cl((G - q.t0 - .25) / .3)); leaf(c, tip[0], tip[1], tip[2] * .15 + sw, S * q.r * 2 * g, .62, 'disk', { fill: q.col }); }
+  },
+  sprout(c, p) {
+    const G = p.G, S = p.S, sw = p.wind(1, p.bx, 2);
+    const s = stem(c, { x: p.bx, y: p.by, a: -PI / 2, len: S * .7, n: 20, w0: S * .02, w1: S * .012, curve: .3, sway: sw, col: '#B8C09A', G, t0: 0, t1: .8 });
+    if (!s) return;
+    [[.35, -1], [.55, 1], [.75, -1]].forEach(([f, sd]) => { const pt = at(s, f); if (!pt) return; const g = eb(cl((G - .8 * f) / .25)); leaf(c, pt[0], pt[1], pt[2] + sd * .9 + sw, S * .22 * g, S * .07 * g, 'lance', { fill: '#B8C09A' }); });
+    const tip = s.pts[s.pts.length - 1]; const g = eb(cl((G - .75) / .25)); leaf(c, tip[0], tip[1], tip[2], S * .18 * g, S * .06 * g, 'lance', { fill: '#DDE1CC' });
+  }
+};
+
+
+const LEAF = { zamio: ['oval', .34], monstera: ['heart', .44, 1], jiboia: ['heart', .42], olive: ['lance', .17], lyrata: ['violin', .46], espada: ['sword', .13, 0, 1], peperomia: ['round', .42], pilea: ['disk', .96] };
+SP.leafDetail = (c, p) => {
+  const [t, r, mon, bands] = LEAF[p.leafOf] || LEAF.zamio;
+  const g = eb(cl(p.G / .75)), disk = t === 'disk';
+  const a = disk ? 0 : -.38 + p.wind(1, p.w / 2, 1) * .5;
+  const L = Math.min(p.w * .74, p.h * 1.02) * (disk ? .6 : 1);
+  const ca = Math.cos(a), sa = Math.sin(a);
+  const x0 = p.w / 2 - (disk ? 0 : ca * L * .48), y0 = p.h * .5 - (disk ? 0 : sa * L * .48);
+  const W = disk ? r : L * r;
+  c.strokeStyle = '#6E7A52'; c.lineCap = 'round'; c.lineWidth = Math.max(2, L * .014);
+  c.beginPath(); c.moveTo(x0, y0);
+  if (disk) c.quadraticCurveTo(x0 - L * .1, y0 + L * .35 * g, x0 - L * .04, y0 + L * .6 * g);
+  else c.lineTo(x0 - ca * L * .2 * g, y0 - sa * L * .2 * g);
+  c.stroke();
+  leaf(c, x0, y0, a, L * g, disk ? W : W * g, t, { fill: GREENS[mon ? 1 : 0], mon: !!mon, bands: !!bands });
+  const la = cl((p.G - .8) / .2); if (la <= 0) return;
+  c.globalAlpha = la; c.font = '13px "Inter Tight", system-ui, sans-serif'; c.textAlign = 'center';
+  const lab = (lx, ly, txt, dy) => {
+    const X = x0 + ca * lx - sa * ly, Y = y0 + sa * lx + ca * ly;
+    c.fillStyle = '#252821'; c.beginPath(); c.arc(X, Y, 3, 0, PI * 2); c.fill();
+    c.strokeStyle = 'rgba(37,40,33,.45)'; c.lineWidth = 1; c.beginPath(); c.moveTo(X, Y); c.lineTo(X, Y + dy); c.stroke();
+    c.fillText(txt, X, Y + dy + (dy < 0 ? -8 : 18));
+  };
+  const hw = t === 'heart' ? W * 1.1 : t === 'violin' ? W * .9 : t === 'sword' ? W * .45 : W * .85;
+  if (disk) { lab(0, 0, 'inserção do pecíolo', -L * .62); lab(L * .3, L * .3 * W, 'lâmina arredondada', L * .3); }
+  else { lab(L * .5, 0, 'nervura central', -Math.max(70, hw + 40)); lab(L * .26, -hw * .55, 'lâmina', -Math.max(50, hw * .6 + 30)); lab(-L * .14, 0, 'pecíolo', 56); if (mon) lab(L * .72, hw * .95, 'recortes', 50); }
+  c.globalAlpha = 1;
+};
+
+/* ---------------- light shader ---------------- */
+const VS = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+const FS = `precision mediump float;uniform vec2 r;uniform float t;uniform vec2 m;uniform float a;uniform float s;
+float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1.,0.)),f.x),mix(h(i+vec2(0.,1.)),h(i+vec2(1.,1.)),f.x),f.y);}
+float fb(vec2 p){float v=0.,w=.5;for(int i=0;i<5;i++){v+=w*n(p);p=p*2.03+vec2(1.7,9.2);w*=.5;}return v;}
+void main(){vec2 q=gl_FragCoord.xy/r;vec2 uv=gl_FragCoord.xy/r.y;uv=mat2(.87,-.5,.5,.87)*uv;uv.y*=1.7;uv*=s*2.2;uv+=m*.35;
+float w1=fb(uv+vec2(t*.05,t*.018)+.25*vec2(sin(t*.45),cos(t*.37)));float w2=fb(uv*1.85-vec2(t*.07,-t*.03)+5.);
+float sh=smoothstep(.5,.555,w1*.68+w2*.47);float fall=mix(.35,1.,q.x)*(.55+.45*q.y);float al=sh*a*fall;
+gl_FragColor=vec4(vec3(.09,.11,.05)*al,al);}`;
+class Sun {
+  constructor(cv, o = {}) {
+    this.cv = cv; this.a = o.a ?? .2; this.s = o.s ?? 1.2; this.m = [0, 0]; this.tm = [0, 0]; this.vis = false; this.ok = false; this.scene = o.scene;
+    let gl = null; try { gl = cv.getContext('webgl', { premultipliedAlpha: true, alpha: true, antialias: false, depth: false }); } catch (e) {}
+    if (!gl) return;
+    const sh = (t, src) => { const x = gl.createShader(t); gl.shaderSource(x, src); gl.compileShader(x); return x; };
+    const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr);
+    if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return;
+    gl.useProgram(pr);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+    const l = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, 2, gl.FLOAT, false, 0, 0);
+    this.u = {}; ['r', 't', 'm', 'a', 's'].forEach((k) => (this.u[k] = gl.getUniformLocation(pr, k)));
+    this.gl = gl; this.ok = true; cv._sun = this; this.resize();
+  }
+  resize() { if (!this.ok) return; const r = this.cv.getBoundingClientRect(); this.cv.width = Math.max(2, r.width * .5 | 0); this.cv.height = Math.max(2, r.height * .5 | 0); this.gl.viewport(0, 0, this.cv.width, this.cv.height); }
+  draw(t) {
+    if (!this.ok) return; const g = this.gl, u = this.u;
+    this.m[0] += (this.tm[0] - this.m[0]) * .06; this.m[1] += (this.tm[1] - this.m[1]) * .06;
+    g.uniform2f(u.r, this.cv.width, this.cv.height); g.uniform1f(u.t, t); g.uniform2f(u.m, this.m[0], -this.m[1]); g.uniform1f(u.a, this.a); g.uniform1f(u.s, this.s);
+    g.clearColor(0, 0, 0, 0); g.clear(g.COLOR_BUFFER_BIT); g.drawArrays(g.TRIANGLE_STRIP, 0, 4);
+  }
+}
+
+class Plant {
+  constructor(cv, sp, o = {}) {
+    this.cv = cv; this.c = cv.getContext('2d'); this.sp = sp; this.o = o;
+    this.seed = o.seed || 1; this.G = o.G ?? 0; this.time = Math.random() * 10; this.amp = o.amp ?? .05;
+    this.mx = 0; this.tmx = 0; this.vis = false; this.pot = !!o.pot; this.count = o.count;
+    this.resize();
+  }
+  resize() {
+    const r = this.cv.getBoundingClientRect(), d = Math.min(window.devicePixelRatio || 1, innerWidth < 700 ? 1.5 : 2);
+    this.w = r.width; this.h = r.height;
+    this.cv.width = Math.max(1, Math.round(r.width * d)); this.cv.height = Math.max(1, Math.round(r.height * d));
+    this.c.setTransform(d, 0, 0, d, 0, 0);
+    const o = this.o;
+    this.S = Math.min(this.h * (o.sh ?? .92), this.w * ((this.w < 700 && o.swN) ? o.swN : (o.sw ?? 1.3)));
+    this.bx = this.w * (o.bx ?? .5);
+    this.by = this.h * (o.by ?? (this.pot ? .78 : .99));
+    this.draw();
+  }
+  wind(d, x, ph = 0) {
+    const t = this.time;
+    return (Math.sin(t * 1.1 + x * .006 + ph) * .6 + Math.sin(t * 2.3 + ph * 1.7) * .25) * this.amp * (1 + d * .4) + this.mx * .14;
+  }
+  draw() { const c = this.c; c.clearRect(0, 0, this.w, this.h); if (this.w < 2) return; SP[this.sp](c, this);
+    if (this.o.tone) { c.globalCompositeOperation = 'source-atop'; c.fillStyle = this.o.tone; c.fillRect(0, 0, this.w, this.h); c.globalCompositeOperation = 'source-over'; } }
+}
+
+/* ---------------- helpers ---------------- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const HAS = typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined';
+const FINE = matchMedia('(hover:hover) and (pointer:fine)').matches;
+
+/* ---------------- products ---------------- */
+const PR = [
+  { id: 'zamio', n: 'Zamioculca', s: 'Zamioculcas zamiifolia', luz: 'Pouca luz', rega: 'A cada 15–20 dias', niv: 'Fácil', amb: 'Corredor, quarto', por: '~50 cm', f: ['pouca'], seed: 7 },
+  { id: 'monstera', n: 'Costela-de-adão', s: 'Monstera deliciosa', luz: 'Indireta clara', rega: '1× por semana', niv: 'Médio', amb: 'Sala, home office', por: '~80 cm', f: ['indireta'], seed: 11 },
+  { id: 'jiboia', n: 'Jiboia', s: 'Epipremnum aureum', luz: 'Meia-sombra', rega: '1× por semana', niv: 'Fácil', amb: 'Estante, banheiro', por: 'Pendente', f: ['pouca', 'indireta'], seed: 4 },
+  { id: 'olive', n: 'Oliveira', s: 'Olea europaea', luz: 'Sol pleno', rega: '1–2× por semana', niv: 'Médio', amb: 'Varanda, janela', por: '~90 cm', f: ['sol'], seed: 5 },
+  { id: 'lyrata', n: 'Figueira-lira', s: 'Ficus lyrata', luz: 'Indireta intensa', rega: 'Quando o solo secar', niv: 'Exigente', amb: 'Sala ampla', por: '~120 cm', f: ['indireta'], seed: 9 },
+  { id: 'espada', n: 'Espada-de-são-jorge', s: 'Dracaena trifasciata', luz: 'Pouca a muita', rega: 'A cada 15 dias', niv: 'Fácil', amb: 'Qualquer canto', por: '~60 cm', f: ['pouca', 'sol'], seed: 3 },
+  { id: 'peperomia', n: 'Peperômia', s: 'Peperomia obtusifolia', luz: 'Indireta', rega: '1× por semana', niv: 'Fácil', amb: 'Mesa, aparador', por: '~20 cm', f: ['indireta'], seed: 6 },
+  { id: 'pilea', n: 'Kit Primeiro Verde', s: 'Pilea + vaso + cartão', luz: 'Indireta', rega: '1× por semana', niv: 'Iniciante', amb: 'Mesa de trabalho', por: 'Kit', f: ['indireta'], seed: 8 }
+];
+const SUN = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v3M12 19v3M2 12h3M19 12h3"></path></svg>';
+const DROP = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"></path></svg>';
+$('#grid').innerHTML = PR.map((p, i) => `
+  <article class="card" data-f="${p.f.join(' ')}" data-id="${p.id}">
+    <div class="plate" data-cursor="big" data-label="Ver">
+      <button class="pv" data-open="${p.id}" aria-label="Ver ${p.n}"></button><span class="tag">${p.niv}</span><span class="no">nº ${String(i + 1).padStart(2, '0')} · ${p.por}</span>
+      <canvas data-sp="${p.id}" data-seed="${p.seed}" data-pot="1" data-hover="1"></canvas>
+      <div class="ov"><div><span>Luz</span>${p.luz}</div><div><span>Rega</span>${p.rega}</div><div><span>Cuidado</span>${p.niv}</div><div><span>Ambiente</span>${p.amb}</div></div>
+    </div>
+    <div class="c-n"><b data-open="${p.id}">${p.n}</b><em>${p.s}</em></div>
+    <div class="c-m"><span>${SUN}${p.luz}</span><span>${DROP}${p.rega}</span></div>
+    <button class="add" data-id="${p.id}">Adicionar à sacola</button>
+  </article>`).join('');
+
+
+const EXTRA = {
+  zamio: { d: 'Folhas brilhantes e enceradas, com rizomas que guardam água. Aguenta cantos com pouca luz e perdoa uma rega esquecida.', sig: ['Caule mole na base: a terra está ficando úmida demais.', 'Folhas amarelando aos poucos: espace mais as regas.'] },
+  monstera: { d: 'As folhas ganham recortes conforme a planta amadurece. Gosta de claridade sem sol direto e de espaço para se abrir.', sig: ['Folhas novas sem recortes: pode estar faltando luz.', 'Pontas marrons: ar seco ou rega irregular.'] },
+  jiboia: { d: 'Ramos pendentes que crescem rápido e se adaptam a quase tudo. Fica linda no alto de estantes ou subindo por um suporte.', sig: ['Ramos longos com poucas folhas: aproxime da claridade.', 'Folhas murchinhas: é hora de regar.'] },
+  olive: { d: 'Árvore mediterrânea de folhas estreitas e prateadas. Precisa de várias horas de sol direto — nasceu para varandas.', sig: ['Galhos finos e esticados: falta sol.', 'Folhas caindo em excesso: confira se o vaso está drenando bem.'] },
+  lyrata: { d: 'Folhas grandes em formato de violino e presença escultural. Pede luz abundante e prefere não mudar de lugar.', sig: ['Folhas caindo logo após uma mudança de lugar: é adaptação.', 'Manchas marrons nas folhas: costuma ser excesso de água.'] },
+  espada: { d: 'Folhas eretas e firmes, quase gráficas. Uma das mais tolerantes: vai da meia-sombra ao sol e pede pouca água.', sig: ['Folhas moles ou dobrando: excesso de água.', 'Crescimento lento: é o ritmo dela, sem problema.'] },
+  peperomia: { d: 'Compacta, de folhas carnudas e arredondadas. Perfeita para mesas e aparadores perto da claridade.', sig: ['Folhas moles e murchas com terra úmida: excesso de água.', 'Caules esticados: aproxime da luz.'] },
+  pilea: { d: 'A planta-moeda-chinesa, com folhas redondas como moedas, vem com vaso de cerâmica e cartão de cuidados. O jeito mais simples de começar.', sig: ['Planta tombando para um lado: gire o vaso de vez em quando.', 'Folhas caídas: é hora de regar.'] }
+};
+PR.forEach((p) => Object.assign(p, EXTRA[p.id]));
+const OBJ = [
+  { id: 'vaso', n: 'Vaso Areia', s: 'Cerâmica fosca, com furo', svg: '<svg viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="58" rx="20" ry="3" fill="rgba(37,40,33,.15)"/><path d="M14 18h36l-5 38H19z" fill="#F3EFE6"/><path d="M32 18h18l-5 38H32z" fill="rgba(37,40,33,.08)"/><rect x="12" y="14" width="40" height="6" fill="#E2DACA"/></svg>' },
+  { id: 'cache', n: 'Cachepô Trama', s: 'Fibra natural trançada', svg: '<svg viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="58" rx="20" ry="3" fill="rgba(37,40,33,.15)"/><path d="M12 16h40l-4 40H16z" fill="#C9B994"/><path d="M13 24h38M14 32h36M15 40h34M16 48h32" stroke="#A8976F" stroke-width="2"/><path d="M20 16v40M28 16v40M36 16v40M44 16v40" stroke="#B8A782" stroke-width="1.5" stroke-dasharray="3 3"/></svg>' },
+  { id: 'borr', n: 'Borrifador Âmbar', s: 'Vidro âmbar, para as folhas', svg: '<svg viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="58" rx="14" ry="3" fill="rgba(37,40,33,.15)"/><rect x="20" y="26" width="24" height="32" rx="6" fill="#A8651E" opacity=".85"/><rect x="26" y="16" width="12" height="10" fill="#252821"/><path d="M30 16V10h12l6 3-6 3" fill="#252821"/><rect x="23" y="32" width="4" height="20" rx="2" fill="rgba(255,255,255,.3)"/></svg>' },
+  { id: 'prato', n: 'Pratinho de Barro', s: 'Protege o móvel da rega', svg: '<svg viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="46" rx="24" ry="7" fill="#B9774F"/><ellipse cx="32" cy="43" rx="21" ry="5" fill="#C98A62"/></svg>' }
+];
+
+/* ---------------- ambientes scenes ---------------- */
+const ROOM = (win) => `<rect width="1600" height="1000" fill="#E9E2D2"/><rect y="780" width="1600" height="220" fill="#D8CCB2"/><rect y="774" width="1600" height="8" fill="#CFC3A6"/>
+<defs><linearGradient id="sky${win}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A9C2CF"/><stop offset="1" stop-color="#E6E1CF"/></linearGradient></defs>
+<rect x="${win}" y="140" width="360" height="480" fill="url(#sky${win})"/><circle cx="${win + 250}" cy="250" r="34" fill="#F6E3A8"/>
+<rect x="${win}" y="140" width="360" height="480" fill="none" stroke="#F7F5EF" stroke-width="16"/><path d="M${win + 180} 140v480M${win} 380h360" stroke="#F7F5EF" stroke-width="10"/>
+<rect x="${win - 20}" y="620" width="400" height="20" fill="#F2EEE4"/>
+<path d="M${win + 360} 140 L${win + 980} 780 L${win + 1300} 1000 L${win + 520} 1000 L${win + 360} 620Z" fill="#FFF6D8" opacity=".3"/>`;
+const AM = {
+  sala: {
+    svg: ROOM(150) + `<rect x="820" y="220" width="230" height="290" fill="#F7F5EF" stroke="#C9B994" stroke-width="8"/><circle cx="935" cy="390" r="66" fill="#65734B"/><path d="M862 462 Q935 330 1008 462" stroke="#252821" stroke-width="5" fill="none"/>
+<rect x="1240" y="300" width="300" height="14" fill="#B8A782"/><rect x="1430" y="236" width="22" height="64" fill="#65734B"/><rect x="1456" y="250" width="18" height="50" fill="#252821"/><rect x="1478" y="230" width="26" height="70" fill="#C9B994"/>
+<ellipse cx="930" cy="900" rx="430" ry="66" fill="#CDBF9F"/>
+<rect x="660" y="560" width="560" height="120" rx="36" fill="#7D8A5E"/><rect x="640" y="640" width="600" height="130" rx="30" fill="#8A9469"/>
+<rect x="610" y="600" width="70" height="170" rx="30" fill="#74825A"/><rect x="1200" y="600" width="70" height="170" rx="30" fill="#74825A"/>
+<rect x="720" y="596" width="200" height="72" rx="26" fill="#97A07A"/><rect x="960" y="596" width="200" height="72" rx="26" fill="#97A07A"/>
+<rect x="670" y="770" width="12" height="24" fill="#252821"/><rect x="1196" y="770" width="12" height="24" fill="#252821"/>
+<rect x="1338" y="640" width="10" height="150" fill="#252821"/><ellipse cx="1343" cy="640" rx="80" ry="14" fill="#C9B994"/><ellipse cx="1343" cy="790" rx="50" ry="8" fill="#252821"/>`,
+    plants: [
+      { sp: 'monstera', seed: 41, box: [23.5, 30, 16.5, 50], by: .86, hs: [31, 42] },
+      { sp: 'jiboia', seed: 44, box: [78.75, 12, 13.75, 48], by: .554, hs: [86, 27] },
+      { sp: 'peperomia', seed: 43, box: [78.9, 50, 10, 15], by: .75, hs: [82, 56] },
+      { sp: 'espada', seed: 42, box: [88.5, 48, 11, 33], by: .78, hs: [95, 63] }
+    ]
+  },
+  office: {
+    svg: ROOM(110) + `<rect x="1420" y="240" width="120" height="150" fill="#F7F5EF" stroke="#252821" stroke-width="6"/><path d="M1440 360 Q1480 280 1520 360" stroke="#65734B" stroke-width="6" fill="none"/>
+<rect x="1280" y="300" width="110" height="90" fill="#C9B994"/>
+<rect x="720" y="560" width="640" height="22" fill="#B8A782"/><rect x="740" y="582" width="14" height="196" fill="#252821"/><rect x="1326" y="582" width="14" height="196" fill="#252821"/>
+<rect x="1160" y="582" width="160" height="150" fill="#D8CCB2" stroke="#B8A782" stroke-width="4"/><path d="M1180 656h120" stroke="#B8A782" stroke-width="4"/>
+<path d="M900 452h230l-12 104H912z" fill="#252821"/><rect x="866" y="554" width="300" height="8" rx="4" fill="#4A4E42"/>
+<path d="M1262 560 L1262 430 L1214 380" stroke="#252821" stroke-width="8" fill="none"/><path d="M1168 350 l74 22 -22 42 -74 -22z" fill="#65734B"/>
+<rect x="930" y="600" width="190" height="120" rx="30" fill="#7D8A5E"/><rect x="918" y="700" width="214" height="28" rx="12" fill="#65734B"/><rect x="1020" y="728" width="10" height="50" fill="#252821"/><rect x="960" y="776" width="130" height="8" rx="4" fill="#252821"/>`,
+    plants: [
+      { sp: 'lyrata', seed: 51, box: [29, 14, 16, 66], by: .89, hs: [37, 38] },
+      { sp: 'pilea', seed: 52, box: [47.5, 37, 10, 19], by: .815, hs: [52.5, 43] },
+      { sp: 'zamio', seed: 53, box: [87, 46, 12, 34], by: .83, hs: [93, 58] }
+    ]
+  }
+};
+let amCur = 'sala';
+$('#amSc').innerHTML = Object.entries(AM).map(([k, sc], si) => `<div class="am-s${si ? '' : ' on'}" data-s="${k}"><svg viewBox="0 0 1600 1000" preserveAspectRatio="none" aria-hidden="true">${sc.svg}</svg>${sc.plants.map((q) => `<canvas data-sp="${q.sp}" data-seed="${q.seed}" data-pot="1" data-by="${q.by}" data-scene="${k}" aria-hidden="true" style="left:${q.box[0]}%;top:${q.box[1]}%;width:${q.box[2]}%;height:${q.box[3]}%"></canvas>`).join('')}<canvas class="sun" data-sun="${k}" aria-hidden="true"></canvas>${sc.plants.map((q) => `<button class="hs" data-p="${q.sp}" aria-expanded="false" aria-label="Conhecer: ${PR.find((x) => x.id === q.sp).n}" style="left:${q.hs[0]}%;top:${q.hs[1]}%"><i aria-hidden="true">+</i></button>`).join('')}</div>`).join('') + '<div class="pop" aria-live="polite"></div>';
+
+/* ---------------- plants setup ---------------- */
+const plants = [];
+const mk = (cv, sp, o) => { const p = new Plant(cv, sp, o); plants.push(p); return p; };
+$$('canvas[data-sp]').forEach((cv) => {
+  const d = cv.dataset;
+  const p = mk(cv, d.sp, { seed: +d.seed || 1, pot: !!d.pot, G: 0, amp: d.hover ? .02 : .05, tone: d.tone, sh: d.sh ? +d.sh : undefined, by: d.by ? +d.by : undefined });
+  p.scene = d.scene; p.alive = !!d.alive || !!d.scene; p.hoverOnly = !!d.hover; p.lazyGrow = true;
+});
+const hero = mk($('#heroCv'), 'monstera', { seed: 17, count: 8, sh: 1.02, sw: .82, swN: 1.6, by: 1.04, amp: .06 });
+hero.alive = true;
+const grow = mk($('#growCv'), 'olive', { seed: 3, pot: true, by: .8, sh: .95, sw: 1.1, amp: .03 });
+grow.alive = true; grow.G = .02;
+const luzP = mk($('#luzCv'), 'peperomia', { seed: 6, pot: true, by: .8, amp: .03, G: 1 });
+const ldP = mk($('.ld-cv'), 'sprout', { seed: 1, by: .98, amp: .08 });
+ldP.alive = true;
+
+const io = new IntersectionObserver((es) => es.forEach((e) => {
+  if (e.target._sun) { e.target._sun.vis = e.isIntersecting; return; }
+  const p = e.target._p; if (!p) return; p.vis = e.isIntersecting;
+  if (e.isIntersecting && p.lazyGrow && !p.grown) {
+    p.grown = true;
+    if (HAS && !RM) gsap.to(p, { G: 1, duration: 2.4, ease: 'power2.out', delay: .1, onUpdate: () => p.draw() }); else { p.G = 1; p.draw(); }
+  }
+}), { rootMargin: '100px' });
+plants.forEach((p) => { p.cv._p = p; io.observe(p.cv); });
+const suns = [];
+const sunHero = new Sun($('#sunHero'), { a: .13, s: 2 }); suns.push(sunHero);
+$$('canvas[data-sun]').forEach((cv) => suns.push(new Sun(cv, { a: .16, s: 2.3, scene: cv.dataset.sun })));
+const sunPP = new Sun($('#sunPP'), { a: .11, s: 2 }); suns.push(sunPP);
+suns.forEach((x) => { if (x.ok && x !== sunPP) io.observe(x.cv); });
+let ppOpen = null, lenis = null;
+const ppPlant = mk($('#ppCv'), 'zamio', { seed: 1, pot: true, by: .76, sh: .8, sw: 1.1, amp: .04 });
+ppPlant.alive = true; ppPlant.vis = false;
+const drawerPlants = [];
+
+// hover sway for plates
+$$('.plate').forEach((el) => {
+  const p = el.querySelector('canvas')._p;
+  el.addEventListener('mouseenter', () => { sfx('rustle', .5); p.hov = true; HAS ? gsap.to(p, { amp: .09, duration: .6 }) : (p.amp = .09); });
+  el.addEventListener('mouseleave', () => { p.hov = false; HAS ? gsap.to(p, { amp: .02, duration: 1.2 }) : (p.amp = .02); });
+  el.addEventListener('mousemove', (e) => { const r = el.getBoundingClientRect(); p.tmx = ((e.clientX - r.left) / r.width - .5) * 1.2; });
+});
+
+// render loop
+let last = performance.now();
+let fr = 0;
+const loop = (now) => {
+  const dt = Math.min(.05, (now - last) / 1000); last = now;
+  if (document.hidden) { requestAnimationFrame(loop); return; }
+  fr++;
+  if (fr % 2 === 0 && !RM) for (const x of suns) { if (!x.vis || (ppOpen && x !== sunPP) || (x.scene && x.scene !== amCur)) continue; x.draw(now / 1000); }
+  if (document.body.classList.contains('bag-open')) drawerPlants.forEach((p) => { p.time += dt; p.draw(); });
+  for (const p of plants) {
+    if (!p.vis) continue;
+    if (ppOpen && p !== ppPlant) continue;
+    if (p.scene && p.scene !== amCur) continue;
+    const moving = p.alive || p.hov || (p.G > 0 && p.G < 1);
+    if (!moving && Math.abs(p.mx - p.tmx) < .002) continue;
+    if (!RM) p.time += dt;
+    p.mx += (p.tmx - p.mx) * .06;
+    p.draw();
+  }
+  requestAnimationFrame(loop);
+};
+requestAnimationFrame(loop);
+
+let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { plants.forEach((p) => p.resize()); suns.forEach((x) => x.resize()); }, 150); });
+
+// hero wind follows pointer
+let lastRu = 0;
+$('#hero').addEventListener('pointermove', (e) => {
+  hero.tmx = (e.clientX / innerWidth - .5) * 1.6; sunHero.tm = [e.clientX / innerWidth - .5, e.clientY / innerHeight - .5];
+  if (Math.abs(e.movementX) > 22 && performance.now() - lastRu > 500) { lastRu = performance.now(); sfx('rustle'); }
+});
+$('#hero').addEventListener('pointerleave', () => { hero.tmx = 0; });
+
+/* ---------------- cursor ---------------- */
+if (FINE) {
+  const d = $('.cur'), r = $('.cur-r'), t = $('.cur-t');
+  let x = innerWidth / 2, y = innerHeight / 2, rx = x, ry = y;
+  addEventListener('pointermove', (e) => { x = e.clientX; y = e.clientY; });
+  const tick = () => { rx += (x - rx) * .16; ry += (y - ry) * .16; d.style.transform = `translate(${x}px,${y}px)`; r.style.transform = `translate(${rx}px,${ry}px)`; requestAnimationFrame(tick); };
+  tick();
+  document.addEventListener('pointerover', (e) => {
+    const el = e.target.closest('[data-cursor],a,button,input');
+    r.classList.remove('big', 'link'); t.textContent = ''; d.style.opacity = 1; r.style.opacity = 1;
+    if (!el) return;
+    const k = el.dataset.cursor;
+    if (k === 'big') { r.classList.add('big'); t.textContent = el.dataset.label || ''; d.style.opacity = 0; }
+    else if (k === 'hide') { r.style.opacity = 0; d.style.opacity = 0; }
+    else r.classList.add('link');
+  });
+}
+
+/* ---------------- sound ---------------- */
+let AC = null, master = null, sndOn = false, wbuf = null;
+const initAudio = () => {
+  AC = new (window.AudioContext || window.webkitAudioContext)();
+  master = AC.createGain(); master.gain.value = 0; master.connect(AC.destination);
+  const len = AC.sampleRate * 6, buf = AC.createBuffer(1, len, AC.sampleRate), d = buf.getChannelData(0);
+  let lo = 0; for (let i = 0; i < len; i++) { const w = Math.random() * 2 - 1; lo = (lo + .02 * w) / 1.02; d[i] = lo * 3.2; }
+  const src = AC.createBufferSource(); src.buffer = buf; src.loop = true;
+  const lp = AC.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 650;
+  const g = AC.createGain(); g.gain.value = .55;
+  const l1 = AC.createOscillator(), g1 = AC.createGain(); l1.frequency.value = .07; g1.gain.value = .35; l1.connect(g1); g1.connect(g.gain); l1.start();
+  const l2 = AC.createOscillator(), g2 = AC.createGain(); l2.frequency.value = .045; g2.gain.value = 280; l2.connect(g2); g2.connect(lp.frequency); l2.start();
+  src.connect(lp); lp.connect(g); g.connect(master); src.start();
+  wbuf = AC.createBuffer(1, AC.sampleRate * .6, AC.sampleRate); const w = wbuf.getChannelData(0); for (let i = 0; i < w.length; i++) w[i] = Math.random() * 2 - 1;
+};
+const sfx = (k, vol = 1) => {
+  if (!sndOn || !AC) return;
+  const t = AC.currentTime, g = AC.createGain(); g.connect(master);
+  if (k === 'pop') {
+    const o = AC.createOscillator(); o.type = 'sine'; o.frequency.setValueAtTime(520, t); o.frequency.exponentialRampToValueAtTime(980, t + .09);
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.12, t + .01); g.gain.exponentialRampToValueAtTime(.001, t + .25);
+    o.connect(g); o.start(t); o.stop(t + .3);
+  } else {
+    const b = AC.createBufferSource(); b.buffer = wbuf; const f = AC.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 2200 + Math.random() * 2200; f.Q.value = .7;
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.09 * vol, t + .06); g.gain.exponentialRampToValueAtTime(.001, t + .5);
+    b.connect(f); f.connect(g); b.start(t); b.stop(t + .6);
+  }
+};
+$('.snd').addEventListener('click', (e) => {
+  try { if (!AC) initAudio(); AC.resume(); } catch (err) { return; }
+  sndOn = !sndOn; const b = e.currentTarget;
+  b.classList.toggle('on', sndOn); b.setAttribute('aria-pressed', sndOn);
+  master.gain.setTargetAtTime(sndOn ? .4 : 0, AC.currentTime, .5);
+  if (sndOn) setTimeout(() => sfx('rustle'), 200);
+});
+
+/* ---------------- bag ---------------- */
+const bag = [];
+const bagN = $('.bag-n');
+const itemOf = (k) => { const [t, id] = k.split(':'); return Object.assign({ t }, t === 'p' ? PR.find((q) => q.id === id) : OBJ.find((q) => q.id === id)); };
+const renderBag = () => {
+  $$('.bag-n, .pp-bn').forEach((e) => (e.textContent = bag.length));
+  $('#drC').textContent = bag.length === 1 ? '1 item' : bag.length + ' itens';
+  const L = $('#drL'); drawerPlants.length = 0;
+  if (!bag.length) { L.innerHTML = '<li class="dr-e" style="display:block;border:0">Sua sacola está vazia. Que tal começar por uma Zamioculca?</li>'; return; }
+  L.innerHTML = bag.map((k, i) => { const it = itemOf(k); const th = it.t === 'p' ? `<canvas data-i="${i}"></canvas>` : `<span class="dth">${it.svg}</span>`; return `<li>${th}<span><b style="font-weight:500">${it.n}</b><br><em style="font-size:14px;color:var(--mu)">${it.s}</em></span><button data-rm="${i}">Remover</button></li>`; }).join('');
+  $$('canvas', L).forEach((cv) => { const it = itemOf(bag[+cv.dataset.i]); const pl = new Plant(cv, it.id, { seed: it.seed, pot: true, G: 1, amp: .07 }); drawerPlants.push(pl); });
+};
+renderBag();
+$('#drL').addEventListener('click', (e) => { const b = e.target.closest('[data-rm]'); if (!b) return; bag.splice(+b.dataset.rm, 1); renderBag(); });
+const openBag = (o) => { document.body.classList.toggle('bag-open', o); $('.drawer').setAttribute('aria-hidden', !o); if (o) { $('.dr-x').focus(); drawerPlants.forEach((p) => p.resize()); } };
+$('.bag-b').addEventListener('click', () => openBag(true));
+$('.dr-x').addEventListener('click', () => openBag(false));
+$('.scrim').addEventListener('click', () => openBag(false));
+$('#drGo').addEventListener('click', () => { $('#drMsg').textContent = bag.length ? 'Este é um projeto conceitual: o checkout não está ativo.' : 'Adicione uma planta primeiro.'; });
+const addToBag = (k, b) => {
+  bag.push(k); sfx('pop');
+  if (b) { b.dataset.tx = b.dataset.tx || b.textContent; b.classList.add('ok'); b.textContent = 'Adicionado ✓'; clearTimeout(b._t); b._t = setTimeout(() => { b.classList.remove('ok'); b.textContent = b.dataset.tx; }, 1500); }
+  const tgt = ppOpen ? $('.pp-bag') : bagN;
+  if (b && HAS && !RM) {
+    const r1 = b.getBoundingClientRect(), r2 = tgt.getBoundingClientRect();
+    const f = document.createElement('div'); f.className = 'fly'; document.body.appendChild(f);
+    gsap.set(f, { x: r1.left + r1.width / 2, y: r1.top + r1.height / 2 });
+    gsap.timeline({ onComplete: () => { f.remove(); renderBag(); gsap.fromTo(tgt, { scale: 1.25 }, { scale: 1, duration: .6, ease: 'elastic.out(1,.4)' }); } })
+      .to(f, { x: r2.left + r2.width / 2, duration: .8, ease: 'power2.in' }, 0)
+      .to(f, { y: r2.top + r2.height / 2, duration: .8, ease: 'back.in(2)' }, 0)
+      .to(f, { scale: .5, duration: .8 }, 0);
+  } else renderBag();
+};
+$('#grid').addEventListener('click', (e) => {
+  const o = e.target.closest('[data-open]'); if (o) { openPP(o.dataset.open, o.closest('.card').querySelector('.plate')); return; }
+  const b = e.target.closest('.add'); if (b) addToBag('p:' + b.dataset.id, b);
+});
+
+/* ---------------- product page ---------------- */
+const ppEl = $('.pp');
+let ppPushed = false, lastFocus = null, ppCur = null;
+const regrow = (p, d) => { p.G = 0; if (HAS && !RM) gsap.to(p, { G: 1, duration: d, ease: 'power2.out', overwrite: true, onUpdate: () => p.draw() }); else { p.G = 1; p.draw(); } };
+const FL = { pouca: 'Pouca luz', indireta: 'Luz indireta', sol: 'Sol pleno' };
+const setView = (v, instant) => {
+  $$('.pp-vw button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.v === v));
+  ppPlant.sp = v === 'folha' ? 'leafDetail' : ppCur.id; ppPlant.leafOf = ppCur.id; ppPlant.seed = ppCur.seed; ppPlant.pot = v !== 'folha';
+  ppPlant.resize();
+  if (!instant) { sfx('rustle', .6); regrow(ppPlant, 1.6); }
+};
+const fillPP = (p) => {
+  ppCur = p; const i = PR.indexOf(p);
+  $('.pp-no').textContent = 'nº ' + String(i + 1).padStart(2, '0');
+  $('#ppLat').textContent = p.s; $('#ppN').textContent = p.n; $('#ppD').textContent = p.d;
+  $('#ppCh').innerHTML = [p.niv, p.por, p.luz].map((t) => `<span>${t}</span>`).join('');
+  $('#ppFi').innerHTML = [['Luz', p.luz], ['Rega', p.rega], ['Cuidado', p.niv], ['Ambiente', p.amb], ['Porte', p.por], ['Ideal para', p.f.map((f) => FL[f]).join(' · ')]].map(([a, b]) => `<div><span>${a}</span>${b}</div>`).join('');
+  $('#ppSi').innerHTML = p.sig.map((t) => `<li>${t}</li>`).join('');
+  $('#ppOb').innerHTML = [0, 1, 2].map((k) => OBJ[(i + k) % OBJ.length]).map((o) => `<div class="ob"><span class="th">${o.svg}</span><b style="font-weight:500">${o.n}</b><span class="lbl">${o.s}</span><button data-ob="${o.id}">Adicionar</button></div>`).join('');
+  const nx = PR[(i + 1) % PR.length];
+  $('#ppNx').innerHTML = `<span><span>Próxima planta</span><b>${nx.n}</b></span><i aria-hidden="true">→</i>`; $('#ppNx').dataset.id = nx.id;
+  setView('planta', true);
+};
+const ppIn = (d = 0) => { if (HAS && !RM) gsap.fromTo('.pp-c > *', { y: 50, opacity: 0 }, { y: 0, opacity: 1, stagger: .06, duration: 1, delay: d, ease: 'expo.out' }); };
+function openPP(id, fromEl, fromHash) {
+  const p = PR.find((q) => q.id === id); if (!p || ppOpen === id) return;
+  if (!ppOpen) lastFocus = document.activeElement;
+  fillPP(p); ppOpen = id;
+  if (lenis) lenis.stop(); document.documentElement.style.overflow = 'hidden';
+  ppEl.style.visibility = 'visible'; ppEl.scrollTop = 0; ppPlant.vis = true; sunPP.vis = true;
+  ppPlant.resize(); sunPP.resize(); ppPlant.G = 0; ppPlant.draw();
+  if (HAS && !RM && fromEl) {
+    const r = fromEl.getBoundingClientRect(), t = $('.pp-art').getBoundingClientRect();
+    const g = document.createElement('div'); g.className = 'pp-ghost'; document.body.appendChild(g);
+    gsap.set(ppEl, { opacity: 0 });
+    gsap.set(g, { left: r.left, top: r.top, width: r.width, height: r.height, borderRadius: 4 });
+    gsap.timeline()
+      .to(g, { left: t.left, top: t.top, width: t.width, height: t.height, borderRadius: 0, duration: 1, ease: 'expo.inOut' })
+      .set(ppEl, { opacity: 1 }).add(() => g.remove())
+      .add(() => { ppIn(); regrow(ppPlant, 2.4); });
+  } else if (HAS && !RM) { gsap.fromTo(ppEl, { opacity: 0 }, { opacity: 1, duration: .6 }); ppIn(.15); regrow(ppPlant, 2.4); }
+  else { ppPlant.G = 1; ppPlant.draw(); }
+  setTimeout(() => $('.pp-x').focus({ preventScroll: true }), 60);
+  if (!fromHash) { try { if (location.hash !== '#planta-' + id) { location.hash = 'planta-' + id; ppPushed = true; } } catch (e) {} }
+  sfx('rustle');
+}
+function closePP(fromHash) {
+  if (!ppOpen) return; const id = ppOpen; ppOpen = null;
+  const done = () => { ppEl.style.visibility = 'hidden'; if (HAS) gsap.set(ppEl, { opacity: 1 }); document.documentElement.style.overflow = ''; if (lenis) lenis.start(); ppPlant.vis = false; sunPP.vis = false; if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true }); };
+  const plate = $(`.card[data-id="${id}"]:not(.hide) .plate`);
+  const r = plate && plate.getBoundingClientRect();
+  if (HAS && !RM && r && r.bottom > 0 && r.top < innerHeight) {
+    const t = $('.pp-art').getBoundingClientRect();
+    const g = document.createElement('div'); g.className = 'pp-ghost'; document.body.appendChild(g);
+    gsap.set(g, { left: t.left, top: t.top, width: t.width, height: t.height });
+    gsap.to(ppEl, { opacity: 0, duration: .3, onComplete: done });
+    gsap.to(g, { left: r.left, top: r.top, width: r.width, height: r.height, borderRadius: 4, duration: .9, ease: 'expo.inOut', onComplete: () => gsap.to(g, { opacity: 0, duration: .35, onComplete: () => g.remove() }) });
+  } else if (HAS && !RM) gsap.to(ppEl, { opacity: 0, duration: .5, onComplete: done });
+  else done();
+  if (!fromHash) { if (ppPushed) { ppPushed = false; try { history.back(); } catch (e) {} } else { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} } }
+}
+$('.pp-x').addEventListener('click', () => closePP());
+$('.pp-bag').addEventListener('click', () => openBag(true));
+$('#ppAdd').addEventListener('click', (e) => addToBag('p:' + ppCur.id, e.currentTarget));
+$('#ppOb').addEventListener('click', (e) => { const b = e.target.closest('[data-ob]'); if (b) addToBag('o:' + b.dataset.ob, b); });
+$('.pp-vw').addEventListener('click', (e) => { const b = e.target.closest('[data-v]'); if (b && b.getAttribute('aria-pressed') !== 'true') setView(b.dataset.v); });
+$('#ppNx').addEventListener('click', () => {
+  const nx = PR.find((q) => q.id === $('#ppNx').dataset.id);
+  const swap = () => { fillPP(nx); ppOpen = nx.id; ppEl.scrollTop = 0; regrow(ppPlant, 2.2); ppIn(); };
+  if (HAS && !RM) gsap.to('.pp-c > *', { opacity: 0, y: -24, stagger: .02, duration: .35, ease: 'power2.in', onComplete: swap }); else { swap(); ppPlant.G = 1; ppPlant.draw(); }
+  try { history.replaceState(null, '', '#planta-' + nx.id); } catch (e) {}
+});
+addEventListener('hashchange', () => { const m = location.hash.match(/^#planta-([a-z]+)/); if (m) { if (ppOpen !== m[1]) openPP(m[1], null, true); } else closePP(true); });
+addEventListener('keydown', (e) => { if (e.key !== 'Escape') return; if (document.body.classList.contains('bag-open')) openBag(false); else if (ppOpen) closePP(); else if (mOpen) setMenu(false); });
+
+/* ---------------- ambientes ---------------- */
+const pop = $('.pop');
+let popFor = null;
+const closePop = () => { pop.classList.remove('on'); $$('.hs[aria-expanded=true]').forEach((h) => h.setAttribute('aria-expanded', 'false')); popFor = null; };
+$('#amSc').addEventListener('click', (e) => {
+  const h = e.target.closest('.hs');
+  if (h) {
+    if (popFor === h) { closePop(); return; }
+    closePop(); popFor = h; h.setAttribute('aria-expanded', 'true'); sfx('rustle', .7);
+    const p = PR.find((q) => q.id === h.dataset.p), sc = $('#amSc').getBoundingClientRect(), hr = h.getBoundingClientRect();
+    const x = hr.left - sc.left + 22, y = hr.top - sc.top + 22;
+    pop.innerHTML = `<span class="lbl">${p.s}</span><b>${p.n}</b><p>${p.luz} · ${p.rega} · ${p.niv}</p><div class="bt"><button data-view="${p.id}">Ver planta</button><button data-add="${p.id}">+ Sacola</button></div>`;
+    pop.style.left = (x > sc.width - 290 ? x - 280 : x + 30) + 'px';
+    pop.style.top = Math.max(12, Math.min(sc.height - 190, y - 40)) + 'px';
+    requestAnimationFrame(() => pop.classList.add('on'));
+    return;
+  }
+  const v = e.target.closest('[data-view]'); if (v) { closePop(); openPP(v.dataset.view, null); return; }
+  const a = e.target.closest('[data-add]'); if (a) { addToBag('p:' + a.dataset.add, a); return; }
+  if (!e.target.closest('.pop')) closePop();
+});
+$('.am-tabs').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-s]'); if (!b || b.dataset.s === amCur) return;
+  amCur = b.dataset.s; closePop(); sfx('rustle', .6);
+  $$('.am-tabs button').forEach((x) => x.setAttribute('aria-selected', x === b));
+  $$('.am-s').forEach((x) => x.classList.toggle('on', x.dataset.s === amCur));
+  plants.filter((p) => p.scene === amCur).forEach((p, i) => { p.resize(); p.G = 0; if (HAS && !RM) gsap.to(p, { G: 1, duration: 2, delay: .2 + i * .15, ease: 'power2.out', onUpdate: () => p.draw() }); else { p.G = 1; p.draw(); } });
+});
+
+/* ---------------- filter ---------------- */
+const setFilter = (k) => {
+  $$('.flt button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.f === k));
+  const cards = $$('.card');
+  const st = HAS && typeof Flip !== 'undefined' && !RM ? Flip.getState(cards) : null;
+  cards.forEach((c) => c.classList.toggle('hide', !(k === 'all' || c.dataset.f.split(' ').includes(k))));
+  if (st) Flip.from(st, { duration: .8, ease: 'power3.inOut', stagger: .04, absolute: true, onEnter: (els) => gsap.fromTo(els, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: .8, ease: 'power3.out' }), onLeave: (els) => gsap.to(els, { opacity: 0, scale: .92, duration: .4 }), onComplete: () => ScrollTrigger.refresh() });
+  else if (HAS) ScrollTrigger.refresh();
+};
+$('.flt').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) setFilter(b.dataset.f); });
+
+/* ---------------- light tool ---------------- */
+const LZ = [
+  { max: 33, t: 'Pouca luz', s: 'Longe da janela, claridade fraca', f: 'pouca', ids: ['zamio', 'espada', 'jiboia'], sp: 'zamio' },
+  { max: 70, t: 'Luz indireta', s: 'Claridade sem sol batendo', f: 'indireta', ids: ['monstera', 'peperomia', 'lyrata', 'pilea'], sp: 'peperomia' },
+  { max: 101, t: 'Sol pleno', s: 'Algumas horas de sol direto', f: 'sol', ids: ['olive', 'espada'], sp: 'olive' }
+];
+let lzCur = null;
+const setLuz = (v) => {
+  const k = v / 100;
+  $('#dim').setAttribute('opacity', (.42 - k * .42).toFixed(2));
+  $('#beamP').setAttribute('opacity', (k * .95).toFixed(2));
+  $('#floorL').setAttribute('opacity', (k * .55).toFixed(2));
+  $('#sun').setAttribute('cy', (300 - k * 200).toFixed(0));
+  $('#sun').setAttribute('opacity', cl(k * 1.6 - .2).toFixed(2));
+  $('#sk1').setAttribute('stop-color', k < .5 ? '#9FB0B8' : '#9CC3D6');
+  const z = LZ.find((q) => v < q.max);
+  if (z === lzCur) return; lzCur = z;
+  $('#lzT').textContent = z.t; $('#lzS').textContent = z.s;
+  $('#lzL').innerHTML = z.ids.map((id) => { const p = PR.find((q) => q.id === id); return `<li><b style="font-weight:500">${p.n}</b><span>${p.rega} · ${p.niv}</span></li>`; }).join('');
+  if (HAS && !RM) gsap.from('#lzL li', { opacity: 0, x: 24, stagger: .06, duration: .6, ease: 'power3.out' });
+  luzP.sp = z.sp; luzP.seed = PR.find((q) => q.id === z.sp).seed; luzP.G = 0;
+  if (HAS && !RM) gsap.to(luzP, { G: 1, duration: 1.6, ease: 'power2.out', overwrite: true, onUpdate: () => luzP.draw() }); else { luzP.G = 1; luzP.draw(); }
+};
+$('#rng').addEventListener('input', (e) => setLuz(+e.target.value));
+setLuz(45);
+
+/* ---------------- 3d card ---------------- */
+const c3 = $('#card3');
+c3.addEventListener('click', () => c3.classList.toggle('flip'));
+
+/* ---------------- newsletter ---------------- */
+$('#nl').addEventListener('submit', (e) => { e.preventDefault(); $('.nl-ok').textContent = 'Obrigado! (Projeto conceitual: nenhum e-mail foi enviado.)'; e.target.reset(); });
+
+/* ---------------- mobile menu ---------------- */
+const mb = $('.menu-b'), mm = $('#mmenu');
+let mOpen = false;
+const setMenu = (o) => {
+  mOpen = o;
+  mb.setAttribute('aria-expanded', o); mb.textContent = o ? 'Fechar' : 'Menu';
+  if (HAS) { if (o) { gsap.set(mm, { visibility: 'visible' }); gsap.to(mm, { clipPath: 'inset(0 0 0% 0)', duration: .9, ease: 'expo.inOut' }); gsap.fromTo('#mmenu a', { yPercent: 110, opacity: 0 }, { yPercent: 0, opacity: 1, stagger: .06, delay: .35, duration: .8, ease: 'expo.out' }); }
+    else gsap.to(mm, { clipPath: 'inset(0 0 100% 0)', duration: .7, ease: 'expo.inOut', onComplete: () => gsap.set(mm, { visibility: 'hidden' }) }); }
+  else { mm.style.visibility = o ? 'visible' : 'hidden'; mm.style.clipPath = o ? 'none' : ''; }
+};
+mb.addEventListener('click', () => setMenu(mb.getAttribute('aria-expanded') !== 'true'));
+$$('#mmenu a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
+
+/* ---------------- no-library fallback ---------------- */
+const loader = $('.loader');
+if (!HAS || RM) {
+  loader.remove(); hero.G = 1; grow.G = 1; plants.forEach((p) => { if (!p.lazyGrow) p.draw(); });
+  const steps = $$('.cr-step');
+  if (!HAS) { $('#mani').querySelectorAll('.mw').forEach((w) => (w.style.opacity = 1)); }
+  if (RM && HAS) { /* still allow pinned stepper without motion */ }
+} else {
+  gsap.registerPlugin(ScrollTrigger, Flip);
+
+  /* smooth scroll */
+  if (typeof Lenis !== 'undefined') {
+    lenis = new Lenis({ lerp: .085, wheelMultiplier: 1 });
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add((t) => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0);
+    lenis.stop();
+  }
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href^="#"]'); if (!a) return;
+    const tg = document.querySelector(a.getAttribute('href')); if (!tg) return;
+    e.preventDefault(); lenis ? lenis.scrollTo(tg, { duration: 1.6 }) : tg.scrollIntoView({ behavior: 'smooth' });
+  });
+  $('#lzGo').addEventListener('click', () => { setFilter(lzCur.f); const tg = $('#loja'); lenis ? lenis.scrollTo(tg, { duration: 1.6 }) : tg.scrollIntoView({ behavior: 'smooth' }); });
+
+  /* split helpers */
+  const splitW = (el) => {
+    const walk = (n) => {
+      [...n.childNodes].forEach((ch) => {
+        if (ch.nodeType === 3) {
+          const parts = ch.textContent.split(/(\s+)/); const frag = document.createDocumentFragment();
+          parts.forEach((t) => { if (!t) return; if (/^\s+$/.test(t)) frag.appendChild(document.createTextNode(t)); else { const o = document.createElement('span'); o.className = 'w'; const i = document.createElement('span'); i.textContent = t; o.appendChild(i); frag.appendChild(o); } });
+          ch.replaceWith(frag);
+        } else if (ch.nodeType === 1 && !ch.classList.contains('pill')) walk(ch);
+      });
+    };
+    walk(el); return $$('.w>span', el);
+  };
+  $$('.split-l').forEach((el) => { el._w = splitW(el); });
+
+  /* manifesto words */
+  const mani = $('#mani');
+  const mw = splitW(mani); mw.forEach((s) => s.parentNode.classList.add('mw'));
+
+  /* -------- intro -------- */
+  gsap.set(loader, { clipPath: 'inset(0 0 0% 0)' });
+  const odc = $$('.odc'); odc.forEach((c) => (c.innerHTML = '0123456789'.split('').map((d) => `<span>${d}</span>`).join('')));
+  const od = (v) => { const t = String(Math.round(v)).padStart(3, '0'); odc.forEach((c, i) => (c.style.transform = `translateY(${-t[i]}em)`)); };
+  const n = { v: 0 };
+  const intro = gsap.timeline({ paused: true });
+  gsap.set('.mega span', { yPercent: 110 });
+  gsap.set('#hero .split-l .w>span', { yPercent: 110 });
+  gsap.set('.h-roll, .h-side .lbl', { opacity: 0, y: 20 });
+  gsap.set('.nav', { opacity: 0 });
+  intro.to(n, { v: 100, duration: 2.2, ease: 'power2.inOut', onUpdate: () => { od(n.v); ldP.G = n.v / 100; $('.ld-bar').style.width = n.v + '%'; } })
+    .to('.loader .row, .ld-cv', { opacity: 0, duration: .5 }, '+=.15')
+    .to(loader, { clipPath: 'inset(0 0 100% 0)', duration: 1.2, ease: 'expo.inOut' }, '<.1')
+    .to('.mega span', { yPercent: 0, duration: 1.4, stagger: .08, ease: 'expo.out' }, '<.45')
+    .to(hero, { G: 1, duration: 3.4, ease: 'power2.out' }, '<.1')
+    .to('#hero .split-l .w>span', { yPercent: 0, duration: 1.2, stagger: .04, ease: 'expo.out' }, '<.2')
+    .to('.h-roll, .h-side .lbl', { opacity: 1, y: 0, duration: 1, stagger: .1 }, '<.4')
+    .to('.nav', { opacity: 1, duration: .8 }, '<')
+    .add(() => { loader.remove(); ldP.vis = false; lenis && lenis.start(); const m = location.hash.match(/^#planta-([a-z]+)/); if (m) setTimeout(() => openPP(m[1], null, true), 600); }, '<');
+  scrollTo(0, 0);
+  const go = () => intro.play();
+  Promise.race([document.fonts ? document.fonts.ready : Promise.resolve(), new Promise((r) => setTimeout(r, 1800))]).then(go);
+
+  /* -------- hero parallax -------- */
+  gsap.to('.mega span', { yPercent: (i) => -18 - i * 12, ease: 'none', scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: true } });
+  gsap.to('#heroCv', { yPercent: 14, scale: 1.08, ease: 'none', scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: true } });
+  gsap.to('.h-claim, .h-side, .h-roll', { yPercent: -60, opacity: 0, ease: 'none', scrollTrigger: { trigger: '#hero', start: 'top top', end: '70% top', scrub: true } });
+
+  /* -------- line reveals -------- */
+  $$('.split-l').forEach((el) => { if (el.closest('#hero')) return; gsap.from(el._w, { yPercent: 110, duration: 1.2, stagger: .035, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 85%' } }); });
+  $$('.rv').forEach((el, i) => gsap.from(el, { y: 50, opacity: 0, duration: 1.1, delay: (i % 3) * .1, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 90%' } }));
+
+  /* -------- manifesto scrub -------- */
+  gsap.to(mw.map((s) => s.parentNode), { opacity: 1, stagger: .05, ease: 'none', scrollTrigger: { trigger: mani, start: 'top 80%', end: 'bottom 45%', scrub: true } });
+  gsap.from('.pill', { width: 0, duration: 1, ease: 'expo.out', stagger: .1, scrollTrigger: { trigger: mani, start: 'top 70%' } });
+
+  /* -------- growth pin -------- */
+  const steps = $$('.cr-step');
+  let stI = 0;
+  ScrollTrigger.create({
+    trigger: '#cresce', start: 'top top', end: '+=260%', pin: true, scrub: true,
+    onUpdate: (s) => {
+      grow.G = .02 + s.progress * .98;
+      const i = Math.min(3, Math.floor(s.progress * 4));
+      if (i !== stI) { steps[stI].classList.remove('on'); steps[i].classList.add('on'); stI = i; $('.cr-n').textContent = i + 1; }
+      $('.cr-prog i').style.transform = `scaleX(${s.progress})`;
+    }
+  });
+
+  /* -------- horizontal -------- */
+  const mmq = gsap.matchMedia();
+  mmq.add('(min-width: 900px)', () => {
+    const tr = $('.htrack');
+    const dist = () => tr.scrollWidth - innerWidth;
+    const tw = gsap.to(tr, { x: () => -dist(), ease: 'none', scrollTrigger: { trigger: '#linhas', start: 'top top', end: () => '+=' + dist(), pin: true, scrub: 1, invalidateOnRefresh: true } });
+    $$('.hp:not(.intro)').forEach((p) => {
+      gsap.from(p.querySelector('canvas'), { xPercent: 30, ease: 'none', scrollTrigger: { trigger: p, containerAnimation: tw, start: 'left right', end: 'right left', scrub: true } });
+      gsap.from(p.querySelector('h3'), { yPercent: 40, opacity: 0, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: p, containerAnimation: tw, start: 'left 75%' } });
+    });
+  });
+
+  /* -------- shop cards -------- */
+  gsap.utils.toArray('.card').forEach((c, i) => gsap.from(c, { y: 80, opacity: 0, duration: 1.2, delay: (i % 4) * .08, ease: 'expo.out', scrollTrigger: { trigger: c, start: 'top 92%' } }));
+  $$('.plate').forEach((el) => gsap.from(el, { clipPath: 'inset(100% 0 0 0)', duration: 1.4, ease: 'expo.inOut', scrollTrigger: { trigger: el, start: 'top 92%' } }));
+
+  /* -------- light scene -------- */
+  gsap.from('.scene', { clipPath: 'inset(12% 12% 12% 12% round 6px)', scale: 1.06, ease: 'none', scrollTrigger: { trigger: '#luz', start: 'top bottom', end: 'center center', scrub: true } });
+
+  /* -------- 3d card -------- */
+  gsap.fromTo('.tilt', { rotateY: -38, rotateX: 12, y: 80 }, { rotateY: -6, rotateX: 4, y: 0, ease: 'none', scrollTrigger: { trigger: '#cuidados', start: 'top bottom', end: 'center center', scrub: true } });
+  if (FINE) {
+    const st = $('.stage');
+    st.addEventListener('mousemove', (e) => { const r = st.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; gsap.to('.tilt2', { rotateY: x * 16, rotateX: -y * 16, duration: .8, ease: 'power3.out' }); });
+    st.addEventListener('mouseleave', () => gsap.to('.tilt2', { rotateY: 0, rotateX: 0, duration: 1.2, ease: 'elastic.out(1,.5)' }));
+  }
+
+  /* -------- velocity marquee -------- */
+  const mqi = $('.mq-in'); let mx = 0, skew = 0;
+  gsap.ticker.add(() => {
+    const v = lenis ? lenis.velocity : 0;
+    mx -= .6 + Math.abs(v) * .35;
+    const w = mqi.scrollWidth / 2; if (-mx > w) mx += w;
+    skew += (cl(v * .35, -12, 12) - skew) * .12;
+    mqi.style.transform = `translate3d(${mx}px,0,0) skewX(${-skew}deg)`;
+  });
+
+  /* -------- magnetic -------- */
+  $$('.mag').forEach((m) => {
+    if (!FINE) return;
+    m.addEventListener('mousemove', (e) => { const r = m.getBoundingClientRect(); gsap.to(m, { x: (e.clientX - r.left - r.width / 2) * .35, y: (e.clientY - r.top - r.height / 2) * .35, duration: .6, ease: 'power3.out' }); });
+    m.addEventListener('mouseleave', () => gsap.to(m, { x: 0, y: 0, duration: 1.2, ease: 'elastic.out(1,.4)' }));
+  });
+
+  /* -------- proximity weight -------- */
+  if (FINE) {
+    const sets = [];
+    const prox = (letters, area) => {
+      const st = letters.map((el) => ({ el, v: 600, t: 600 })); sets.push(st);
+      area.addEventListener('pointermove', (e) => st.forEach((o) => { const r = o.el.getBoundingClientRect(); const d = Math.hypot(e.clientX - (r.left + r.width / 2), e.clientY - (r.top + r.height / 2)); o.t = 600 - cl(1 - d / (innerWidth * .28)) * 480; }));
+      area.addEventListener('pointerleave', () => st.forEach((o) => (o.t = 600)));
+    };
+    prox($$('.mega span'), $('#hero')); prox($$('.f-mega b span'), $('footer'));
+    gsap.ticker.add(() => sets.forEach((st) => st.forEach((o) => { if (Math.abs(o.t - o.v) < .5) return; o.v += (o.t - o.v) * .1; o.el.style.fontWeight = Math.round(o.v); })));
+  }
+
+  /* -------- ambientes reveal -------- */
+  gsap.from('.am-sc', { clipPath: 'inset(8% 6% 8% 6% round 6px)', ease: 'none', scrollTrigger: { trigger: '#ambientes', start: 'top bottom', end: 'center center', scrub: true } });
+  gsap.from('.acc details', { y: 40, opacity: 0, stagger: .08, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: '.acc', start: 'top 85%' } });
+
+  /* -------- footer -------- */
+  gsap.from('.f-mega b', { yPercent: 60, ease: 'none', scrollTrigger: { trigger: 'footer', start: 'top bottom', end: 'bottom bottom', scrub: true } });
+
+  addEventListener('load', () => ScrollTrigger.refresh());
+}
+}
+</script>
+</body>
+</html>
